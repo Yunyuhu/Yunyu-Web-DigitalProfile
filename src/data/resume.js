@@ -14,10 +14,10 @@ export const resumeContent = {
     fileName: "胡芸毓_履歷",
     name: "胡芸毓",
     altName: "Yunyu Hu",
-    headline: "人機互動研究｜UX 設計｜AI 與全端原型開發",
+    headline: "AI 應用開發｜技術型 PM｜人機互動研究",
     contacts,
     summary:
-      "資管背景的人機互動研究者，能從**研究設計、系統實作到資料分析**一手完成：碩論自建即時協作實驗系統與規則式 AI 隊友，研究人與 AI 如何表達協調意圖，並提出確認回應、交接狀態提示等設計建議。具 Python、React 開發與 U-Net 影像分割、ChatGPT API 串接經驗，也習慣以**文件與互動原型**協調不同職務的成員。希望投入 **AI 工具導入與 Agent 設計開發**。",
+      "資管背景、具人機互動研究經驗的 AI 應用開發者，能從**需求釐清、系統實作到資料分析**一手完成：碩論自建即時協作實驗系統與規則式 AI 隊友，研究人與 AI 如何表達協調意圖；在 WallGuard 擔任 PM 並共同開發，串接 U-Net 影像分割與 ChatGPT API。具 Python、React 開發經驗，也習慣以**文件與互動原型**協調不同職務的成員。希望投入 **AI 應用開發**，並逐步承擔 **PM** 角色。",
     labels: {
       experience: "經歷",
       projects: "精選專案",
@@ -141,10 +141,10 @@ export const resumeContent = {
     fileName: "Yunyu_Hu_Resume",
     name: "Yunyu Hu",
     altName: "胡芸毓",
-    headline: "HCI Research | UX Design | AI & Full-stack Prototyping",
+    headline: "AI Application Development | Technical PM | HCI Research",
     contacts,
     summary:
-      "HCI researcher with an information management background who can **carry work from research design through implementation to data analysis**. For my thesis I built a real-time collaboration system and a rule-based AI teammate to study how humans and AI signal coordination intent, leading to design guidelines such as confirmation and handover cues. Experienced in Python, React, U-Net image segmentation and ChatGPT API integration, and in aligning teams through **documents and interactive prototypes**. Seeking roles in **AI tool adoption and agent design and development**.",
+      "AI application developer with an information management background and HCI research experience, able to **carry work from requirements through implementation to data analysis**. For my thesis I built a real-time collaboration system and a rule-based AI teammate to study how humans and AI signal coordination intent; on WallGuard I was the PM and co-developed the U-Net segmentation and ChatGPT API integration. Experienced in Python and React, and in aligning teams through **documents and interactive prototypes**. Seeking roles in **AI application development**, growing into **PM** responsibilities.",
     labels: {
       experience: "Experience",
       projects: "Selected Projects",

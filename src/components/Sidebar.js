@@ -91,7 +91,7 @@ export default function Sidebar() {
         <div className="flex flex-col items-center">
           <h1 className="mt-2 font-bold">胡芸毓 Yunyu Hu</h1>
           <p className="max-w-[380px] text-center text-xs text-gray-700 mt-2 short:line-clamp-3">
-          從資管出發，進一步於數位內容碩士深耕人機互動的溝通意圖研究。熱衷科技如何回應社會的複雜議題，並致力於打造更具共感力的數位體驗。
+          從資管出發、以人機互動研究為底，專注 AI 應用開發，也在團隊專案中擔任 PM，把需求一路做成能運作的系統。
           </p>
         </div>
         <button
