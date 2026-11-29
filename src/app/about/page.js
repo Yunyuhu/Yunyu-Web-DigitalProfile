@@ -3,8 +3,10 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { introParagraphs } from "@/data/intro";
+import { ArrowUpRight } from "lucide-react";
+import { introParagraphs, introCards } from "@/data/intro";
+import Highlighted from "@/components/Highlighted";
+import IntroCards from "@/components/IntroCards";
 import SkillMap from "@/components/SkillMap";
 import DecodeText from "@/components/DecodeText";
 import { Fragment } from "@/components/Fragments";
@@ -125,46 +127,42 @@ const TABS = [
   { value: "community", label: "🤝 社群參與" },
 ];
 
-// 自述中用 **…** 標記的重點：螢光筆式底色（只塗文字下半部），換行時每一行各自上色
-const Highlighted = ({ text }) =>
-  text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") ? (
-      <mark
-        key={i}
-        className="bg-transparent bg-[linear-gradient(transparent_55%,#ccfbf1_55%)] box-decoration-clone px-0.5 font-medium text-gray-900"
-      >
-        {part.slice(2, -2)}
-      </mark>
-    ) : (
-      part
-    )
-  );
+// 自我介紹的兩種讀法：預設是精簡版，用卡片輪播把自述濃縮講完、佔固定高度；想細看再切到完整自述
+const INTRO_VIEWS = [
+  { value: "cards", label: "精簡版" },
+  { value: "full", label: "完整自述" },
+];
 
-// 自我介紹：預設只顯示第一段（總覽），其餘收合，避免一大段文字把學歷與技能樹往下推
 const Introduction = () => {
-  const [open, setOpen] = useState(false);
-  const [first, ...rest] = introParagraphs;
+  const [view, setView] = useState("cards");
   return (
     <section>
-      <h2 className="font-semibold mb-3">自我介紹 / Introduction</h2>
-      <div className="space-y-3 text-sm text-gray-700 leading-relaxed">
-        <p><Highlighted text={first} /></p>
-        <div id="intro-rest" hidden={!open} className="space-y-3">
-          {rest.map((paragraph) => (
-            <p key={paragraph}><Highlighted text={paragraph} /></p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-semibold">自我介紹 / Introduction</h2>
+        <div role="group" aria-label="自我介紹的閱讀方式" className="inline-flex rounded-full border border-gray-200 p-0.5 text-xs">
+          {INTRO_VIEWS.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={view === option.value}
+              onClick={() => setView(option.value)}
+              className={`rounded-full px-3 py-1 font-medium transition-colors ${
+                view === option.value ? "bg-teal-600 text-white" : "text-gray-600 hover:text-teal-800"
+              }`}
+            >
+              {option.label}
+            </button>
           ))}
         </div>
       </div>
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-controls="intro-rest"
-        className="mt-3 inline-flex items-center gap-1 rounded-full border border-teal-200 px-3 py-1 text-xs font-medium text-teal-700 transition-colors hover:bg-teal-50 hover:text-teal-900"
-      >
-        {open ? "收合" : "展開完整自述"}
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
+      {view === "cards" && <IntroCards items={introCards} />}
+      {view === "full" && (
+        <div className="space-y-3 text-sm text-gray-700 leading-relaxed">
+          {introParagraphs.map((paragraph) => (
+            <p key={paragraph}><Highlighted text={paragraph} /></p>
+          ))}
+        </div>
+      )}
     </section>
   );
 };
