@@ -476,7 +476,7 @@ const allProjects = [
       facts: [
         { label: "我的角色", value: "使用者研究、資訊架構與介面設計，主持易用性測試" },
         { label: "團隊", value: "4 人（政大「進階使用者經驗設計」第六組）" },
-        { label: "期間", value: "2025 年 4–6 月" }
+        { label: "期間", value: "2025 年 2–6 月" }
       ],
       contributions: [
         "問卷、深度訪談與 card sorting 的使用者研究",
