@@ -9,7 +9,9 @@ import Highlighted from "@/components/Highlighted";
 const handwriting = LXGW_WenKai_TC({ weight: "400", subsets: ["latin"], preload: false, display: "swap" });
 
 const INTERVAL = 6000; // 每張停留的毫秒數；卡片是文字，給足閱讀時間
-const TILTS = [-3, 2.5, -2, 3, -2.5, 2]; // 壓在下面的卡片各自的傾斜角度，疊起來才像一疊隨手放的卡
+// 壓在下面的卡片各自的傾斜角度。卡片撐滿整個區塊（桌機約 1000px 寬），1° 就會讓邊角上下偏移約 9px，
+// 所以角度要很小，否則下層卡片會從上層底下露出一大塊、蓋到下面的進度條
+const TILTS = [-0.6, 0.5, -0.4, 0.6, -0.5, 0.4];
 const VISIBLE = 3; // 一疊最多露出幾張
 
 const CARD = "rounded-lg bg-white p-5 shadow-[0_6px_18px_rgba(0,0,0,0.10)] ring-1 ring-gray-200";
@@ -24,7 +26,7 @@ const CardBody = ({ item, number, count }) => (
         {pad(number)} / {pad(count)}
       </p>
     </div>
-    <p className="mt-3 text-[15px] leading-relaxed text-gray-700">
+    <p className="mt-3 text-base leading-relaxed text-gray-700">
       <Highlighted text={item.text} />
     </p>
   </>
@@ -74,10 +76,9 @@ export default function IntroCards({ items }) {
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
-      className="max-w-xl"
     >
       {/* 一疊卡片：點最上面那張換下一張 */}
-      <div className="relative mb-3 cursor-pointer select-none" onClick={() => go(1)} aria-live={playing ? "off" : "polite"}>
+      <div className="relative mb-6 cursor-pointer select-none" onClick={() => go(1)} aria-live={playing ? "off" : "polite"}>
         {/* 隱形量尺：所有卡片疊在同一格，取最高的那張當這一疊的高度，換張時版面不跳動 */}
         <div className="invisible grid" aria-hidden="true">
           {items.map((item, i) => (
@@ -99,14 +100,22 @@ export default function IntroCards({ items }) {
                 age === 0
                   ? { opacity: 1, y: 0, rotate: 0, scale: 1 }
                   : shown
-                    ? { opacity: 1, y: age * 5, rotate: tilt * age, scale: 1 - age * 0.015 }
-                    : { opacity: 0, y: -40, rotate: tilt * 2, scale: 1.03 }
+                    ? { opacity: 1, y: age * 6, rotate: tilt * age, scale: 1 - age * 0.015 }
+                    : { opacity: 0, y: -40, rotate: tilt * 3, scale: 1.03 }
               }
-              transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 170, damping: 20 }}
+              // 位置用彈簧落下，不透明度則很快到位：新卡片一出現就蓋住舊卡片，兩張的字不會疊在一起
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { type: "spring", stiffness: 170, damping: 20, opacity: { duration: 0.15 } }
+              }
               style={{ zIndex: 10 - age }}
               className={`absolute inset-0 ${CARD}`}
             >
-              <CardBody item={item} number={i + 1} count={count} />
+              {/* 壓在下面的卡片只露出紙邊：文字在新卡片蓋上來時淡出，不會從邊緣露出半截字 */}
+              <div className={`transition-opacity duration-300 ${age === 0 ? "opacity-100" : "opacity-0 delay-150"}`}>
+                <CardBody item={item} number={i + 1} count={count} />
+              </div>
             </motion.div>
           );
         })}
