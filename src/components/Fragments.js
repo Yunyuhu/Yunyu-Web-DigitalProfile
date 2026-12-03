@@ -66,7 +66,7 @@ export function Fragment({ id }) {
       onClick={collect}
       aria-label={found ? "已收集的碎片" : "收集藏在這裡的碎片"}
       title={found ? "已收集" : "這裡藏了一顆碎片"}
-      className={`ml-2 inline-flex h-7 w-7 items-center justify-center rounded-md align-middle transition-[color,transform] active:scale-90 ${
+      className={`ml-2 inline-flex h-8 w-8 items-center justify-center rounded-md align-middle transition-[color,transform] active:scale-90 ${
         found ? "text-ink-3 hover:text-ink-2" : "text-teal-600 hover:text-teal-800 dark:text-teal-300 dark:hover:text-teal-200"
       }`}
     >

@@ -163,10 +163,15 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-mark;
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* 用鍵盤操作時的焦點框：青綠色 2px，晝夜都看得清楚；元件自己有 focus-visible 樣式的照舊 */
+  :focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
   }
 }
 

@@ -65,7 +65,7 @@ export default function CaseNav({ sections }) {
               <a
                 href={`#${section.id}`}
                 aria-current={i === active ? "location" : undefined}
-                className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 transition-colors ${
+                className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 transition-colors ${
                   i === active
                     ? "bg-mark-soft font-semibold text-mark"
                     : i < active
