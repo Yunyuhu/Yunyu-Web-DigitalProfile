@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import {
   Renderer,
   Camera,
@@ -16,6 +16,16 @@ import Painting4 from "@/image/interests/sunset.jpg";
 import Painting5 from "@/image/interests/eye.jpg";
 import Painting6 from "@/image/interests/alcohol.jpg"
 
+
+// 預設的照片與說明；3D 畫面建不起來時，改用同一組照片排成一般的照片格
+const DEFAULT_ITEMS = [
+  { image: Painting1.src, text: 'Croissant 🥐' },
+  { image: Painting2.src, text: 'DCT 🎃' },
+  { image: Painting3.src, text: 'Spider🕷️' },
+  { image: Painting4.src, text: 'Sunset & bird 🪶' },
+  { image: Painting5.src, text: 'Eye ball 👀' },
+  { image: Painting6.src, text: 'Alcohol 🍸' },
+]
 
 function debounce(func, wait) {
   let timeout
@@ -345,14 +355,7 @@ class App {
     })
   }
   createMedias(items, bend = 1, textColor, borderRadius, font) {
-    const defaultItems = [
-        { image: Painting1.src, text: 'Croissant 🥐' },
-        { image: Painting2.src, text: 'DCT 🎃' },
-        { image: Painting3.src, text: 'Spider🕷️' },
-        { image: Painting4.src, text: 'Sunset & bird 🪶' },
-        { image: Painting5.src, text: 'Eye ball 👀' },
-        { image: Painting6.src, text: 'Alchohol 🍸' },
-      ]
+    const defaultItems = DEFAULT_ITEMS
       
     const galleryItems = items && items.length ? items : defaultItems
     this.mediasImages = galleryItems.concat(galleryItems)
@@ -467,6 +470,32 @@ class App {
   }
 }
 
+// 瀏覽器能不能畫 WebGL：公司電腦、關掉硬體加速或較舊的裝置可能不行
+function canUseWebGL() {
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(window.WebGLRenderingContext && (canvas.getContext('webgl2') || canvas.getContext('webgl')))
+  } catch {
+    return false
+  }
+}
+
+// 不能用 WebGL 時的照片格：同一組照片與說明，不做 3D 效果，整個網站也不會因此當掉
+function PhotoGrid({ items }) {
+  return (
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {items.map((item) => (
+        <figure key={item.image}>
+          <img src={item.image} alt={item.text} loading="lazy" className="aspect-[4/3] w-full rounded-xl object-cover" />
+          <figcaption className="mt-2 text-center text-sm text-ink-2">{item.text}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )
+}
+
+// 3D 彎曲輪播。換頁的淡入（約 0.4 秒）播完才建立 3D 場景，初始化的運算不會讓換頁卡一下，建好後再淡入；
+// 瀏覽器不支援 WebGL、或建立時出錯，就改顯示照片格
 export default function CircularGallery({
   items,
   bend = 3,
@@ -475,13 +504,40 @@ export default function CircularGallery({
   font = "bold 50px DM Sans"
 }) {
   const containerRef = useRef(null)
+  const [ready, setReady] = useState(false)
+  const [fallback, setFallback] = useState(false)
+
   useEffect(() => {
-    const app = new App(containerRef.current, { items, bend, textColor, borderRadius, font })
+    if (!canUseWebGL()) {
+      setFallback(true)
+      return
+    }
+    let app
+    const timer = setTimeout(() => {
+      try {
+        app = new App(containerRef.current, { items, bend, textColor, borderRadius, font })
+        setReady(true)
+      } catch (error) {
+        console.error(error)
+        setFallback(true)
+      }
+    }, 450)
     return () => {
-      app.destroy()
+      clearTimeout(timer)
+      try {
+        app?.destroy()
+      } catch {
+        // 場景只建了一半時，清理失敗也不影響換頁
+      }
     }
   }, [items, bend, textColor, borderRadius, font])
+
+  if (fallback) return <PhotoGrid items={items && items.length ? items : DEFAULT_ITEMS} />
+
   return (
-    <div className='w-full h-full overflow-hidden cursor-grab active:cursor-grabbing' ref={containerRef} />
+    <div
+      className={`w-full h-full overflow-hidden cursor-grab active:cursor-grabbing transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
+      ref={containerRef}
+    />
   )
 }
