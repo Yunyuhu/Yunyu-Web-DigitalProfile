@@ -82,7 +82,7 @@ export default function Sidebar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className={`${handwriting.className} pointer-events-none absolute z-20 left-1/2 bottom-full mb-3 -translate-x-1/2 w-max max-w-[220px] rounded-lg bg-sheet px-3 py-1.5 text-sm text-ink-2 ring-1 ring-line shadow-[0_8px_20px_-10px_rgba(19,78,74,0.35)]`}
+                className={`${handwriting.className} pointer-events-none absolute z-20 left-1/2 bottom-full mb-3 -translate-x-1/2 w-max whitespace-nowrap rounded-lg bg-sheet px-3 py-1.5 text-sm text-ink-2 ring-1 ring-line shadow-[0_8px_20px_-10px_rgba(19,78,74,0.35)]`}
               >
                 {FUN_FACTS[factIndex]}
               </motion.span>
