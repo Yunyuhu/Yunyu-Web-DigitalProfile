@@ -5,16 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { LXGW_WenKai_TC } from "next/font/google";
 import { Mail, Linkedin, Github, Menu, X } from "lucide-react";
 import AvatarImg from "@/../public/Avatar.jpg";
 import SidebarNav from "@/components/SidebarNav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { EASTER_EGG_EVENT } from "@/components/EasterEgg";
 import useSiteStats from "@/lib/useSiteStats";
-
-// 頭像旁的小語是手寫便條
-const handwriting = LXGW_WenKai_TC({ weight: "400", subsets: ["latin"], preload: false, display: "swap" });
+import { handwriting } from "@/lib/fonts";
 
 // 滑過頭像時輪流冒出的小語，前兩句順便提示彩蛋
 const FUN_FACTS = [

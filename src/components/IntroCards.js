@@ -2,11 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { LXGW_WenKai_TC } from "next/font/google";
 import Highlighted from "@/components/Highlighted";
-
-// 卡片短標、目錄與「下一張」的手寫字；中文字由 Google Fonts 依 unicode-range 分批載入，只下載用到的字
-const handwriting = LXGW_WenKai_TC({ weight: "400", subsets: ["latin"], preload: false, display: "swap" });
+import { handwriting } from "@/lib/fonts";
 
 const INTERVAL = 6000; // 每張停留的毫秒數；卡片是文字，給足閱讀時間
 const PEEK = 36; // 下一張從右邊露出的寬度（px），要和卡片區右側留的 mr-9 一致
