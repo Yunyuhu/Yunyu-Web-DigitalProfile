@@ -10,12 +10,6 @@ import { Fragment } from "@/components/Fragments";
 import { trackProjectImpressions } from "@/lib/tracking";
 import useSiteStats from "@/lib/useSiteStats";
 
-// 把游標在卡片內的位置寫進 CSS 變數，給柔光效果使用
-const trackSpotlight = (e) => {
-  const rect = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
-  e.currentTarget.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
-};
 
 // 把案例研究裡的所有文字攤平（含巢狀的陣列與物件），讓搜尋也找得到
 const collectText = (value) =>
@@ -80,10 +74,10 @@ export default function Projects() {
   };
 
   return (
-    <div className="w-full h-full bg-white flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
+    <div className="w-full h-full bg-sheet text-ink flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
       <div className="flex flex-col w-full">
         <h1 className="text-2xl font-semibold text-ink">專案 / Projects<Fragment id="projects" /></h1>
-        <h3 className="text-sm text-gray-600 mt-2">
+        <h3 className="text-sm text-ink-2 mt-2">
           人機互動研究、AI 應用與軟硬體互動原型的作品，精選專案排在最前面。點選卡片可查看專案的過程、成果與相關資源。
         </h3>
         <input
@@ -94,9 +88,9 @@ export default function Projects() {
             setSearchTerm(e.target.value);
             setCurrentPage(1);
           }}
-          className="mt-4 p-2 border rounded-md text-sm w-full"
+          className="mt-4 w-full rounded-md border border-line bg-sheet p-2 text-sm text-ink placeholder:text-ink-3"
         />
-        <div className="w-full h-px bg-gray-200 mt-4" />
+        <div className="w-full h-px bg-line mt-4" />
       </div>
 
       <div ref={listRef} className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-6 w-full">
@@ -112,53 +106,46 @@ export default function Projects() {
             href={`/projects/${project.slug}`}
             data-project-slug={project.slug}
             data-project-index={(currentPage - 1) * itemsPerPage + index}
-            onMouseMove={trackSpotlight}
-            className="group relative w-full rounded-2xl border shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 bg-white overflow-hidden flex flex-col"
+            className="group relative w-full rounded-2xl border border-line shadow-sm hover:shadow-md hover:border-teal-300/70 dark:hover:border-teal-300/40 transition-[box-shadow,border-color] duration-300 bg-sheet overflow-hidden flex flex-col"
           >
-            {/* 跟著游標移動的柔光 */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              style={{ background: "radial-gradient(260px circle at var(--spot-x) var(--spot-y), rgba(20, 184, 166, 0.14), transparent 70%)" }}
-            />
             <div className="relative w-full h-40 md:h-56 overflow-hidden">
               <Image
                 src={project.image}
                 alt={project.title}
                 fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                className="object-cover"
               />
               {project.featured && (
-                <span className="absolute top-3 left-3 px-2 py-0.5 text-[11px] font-medium rounded-full bg-white/90 text-green-800">
+                <span className="absolute top-3 left-3 px-2 py-0.5 text-[11px] font-medium rounded-full bg-sheet/90 text-mark">
                   精選專案
                 </span>
               )}
             </div>
-            <div className="flex flex-col flex-1 p-4 bg-gray-50 text-sm">
-              <p className="text-[11px] text-gray-500 mb-1">
+            <div className="flex flex-col flex-1 p-4 bg-sheet-2 text-sm">
+              <p className="text-[11px] text-ink-3 mb-1">
                 {project.year} · {project.context}
               </p>
-              <h2 className="text-base font-semibold break-words">{project.title}</h2>
-              <p className="text-xs text-gray-700 mt-1 mb-3 leading-snug">{project.tagline}</p>
+              <h2 className="text-base font-semibold text-ink break-words">{project.title}</h2>
+              <p className="text-xs text-ink-2 mt-1 mb-3 leading-snug">{project.tagline}</p>
               {/* 卡片只放前 3 個，完整技術與方法留在專案頁 */}
               <div className="flex flex-wrap gap-2 mt-auto">
                 {project.stack.slice(0, 3).map((item, i) => (
                   <span
                     key={i}
-                    className="px-2 py-0.5 text-[10px] bg-gray-200 text-gray-700 rounded-full"
+                    className="px-2 py-0.5 text-[10px] bg-line text-ink-2 rounded-full"
                   >
                     {item}
                   </span>
                 ))}
               </div>
               {/* 右邊的點擊次數在 GA4 有資料後才出現 */}
-              <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-gray-200 text-xs">
-                <span className="inline-flex items-center gap-1 font-medium text-green-800">
+              <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-line text-xs">
+                <span className="inline-flex items-center gap-1 font-medium text-mark">
                   查看專案
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
                 {stats?.clicks?.[project.slug] > 0 && (
-                  <span className="text-[11px] text-gray-500 tabular-nums">點擊 {stats.clicks[project.slug].toLocaleString("zh-TW")} 次</span>
+                  <span className="text-[11px] text-ink-3 tabular-nums">點擊 {stats.clicks[project.slug].toLocaleString("zh-TW")} 次</span>
                 )}
               </div>
             </div>
@@ -166,7 +153,7 @@ export default function Projects() {
           </motion.div>
         ))}
         {filteredProjects.length === 0 && (
-          <div className="col-span-12 text-center text-sm text-gray-400 py-12">
+          <div className="col-span-12 text-center text-sm text-ink-3 py-12">
             找不到符合「{searchTerm}」的專案。
           </div>
         )}
@@ -178,7 +165,7 @@ export default function Projects() {
           <button
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="px-3 py-1 text-sm rounded border bg-gray-100 disabled:opacity-40"
+            className="px-3 py-1 text-sm rounded border border-line bg-sheet-2 text-ink-2 transition-colors hover:bg-mark-soft hover:text-mark disabled:opacity-40 disabled:hover:bg-sheet-2 disabled:hover:text-ink-2"
           >
             上一頁
           </button>
@@ -186,7 +173,7 @@ export default function Projects() {
             <button
               key={i}
               onClick={() => handlePageChange(i + 1)}
-              className={`px-3 py-1 text-sm rounded border ${currentPage === i + 1 ? "bg-green-700 text-white" : "bg-gray-100"}`}
+              className={`px-3 py-1 text-sm rounded border transition-colors ${currentPage === i + 1 ? "border-transparent bg-teal-700 text-white dark:bg-teal-300 dark:text-teal-950" : "border-line bg-sheet-2 text-ink-2 hover:bg-mark-soft hover:text-mark"}`}
             >
               {i + 1}
             </button>
@@ -194,7 +181,7 @@ export default function Projects() {
           <button
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="px-3 py-1 text-sm rounded border bg-gray-100 disabled:opacity-40"
+            className="px-3 py-1 text-sm rounded border border-line bg-sheet-2 text-ink-2 transition-colors hover:bg-mark-soft hover:text-mark disabled:opacity-40 disabled:hover:bg-sheet-2 disabled:hover:text-ink-2"
           >
             下一頁
           </button>
