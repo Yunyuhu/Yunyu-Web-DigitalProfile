@@ -60,9 +60,7 @@ export default function SkillMap({ areas, groups }) {
     <div className={`rounded-2xl bg-teal-50/70 p-5 ring-1 ring-line sm:p-7 ${DOTS} dark:bg-[#0f1718] dark:[background-image:none]`}>
       {open ? (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="text-sm text-ink-3">
-            {areas.length} 個方向・{skillCount} 項技術
-          </span>
+          <span className="text-xs text-ink-3">點選方向看說明與相關專案；滑過技術，看它用在哪些方向</span>
           <button
             type="button"
             onClick={toggle}
@@ -75,10 +73,10 @@ export default function SkillMap({ areas, groups }) {
           </button>
         </div>
       ) : (
-        // 收合時的預告：五個方向的名稱、幾個代表技術，讓人一眼看到內容、想點開看細節
+        // 收合時的預告：五個方向的名稱、幾個代表技術，讓人一眼看到內容、想點開看細節；整區只有展開那行用青綠色
         <div>
           {/* 每個方向是一個不斷開的詞，用間距分開、詞與詞之間可以換行，手機上才不會擠出畫面 */}
-          <p className={`${handwriting.className} flex flex-wrap gap-x-6 gap-y-1 text-xl leading-relaxed text-teal-800 dark:font-sans dark:text-base dark:font-medium dark:text-ink`}>
+          <p className={`${handwriting.className} flex flex-wrap gap-x-6 gap-y-1 text-lg leading-relaxed text-ink dark:font-sans dark:text-base dark:font-medium`}>
             {areas.map((area) => (
               <span key={area.id} className="whitespace-nowrap">
                 {area.title}
@@ -87,21 +85,20 @@ export default function SkillMap({ areas, groups }) {
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             {teaser.map((skill) => (
-              <span key={skill} className="rounded bg-teal-100/80 px-2 py-0.5 text-[13px] text-teal-900 dark:bg-teal-400/15 dark:text-teal-100">
+              <span key={skill} className="rounded bg-sheet px-2 py-0.5 text-[13px] text-ink-2 ring-1 ring-line dark:bg-transparent dark:ring-white/15">
                 {skill}
               </span>
             ))}
-            <span className="ml-1 text-xs text-ink-3">…共 {skillCount} 項技術</span>
           </div>
           <button
             type="button"
             onClick={toggle}
             aria-expanded={open}
             aria-controls="skill-tree-body"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-teal-700 px-4 py-1.5 text-sm font-medium text-teal-800 transition-colors hover:bg-teal-700 hover:text-white dark:border-teal-300/60 dark:text-teal-200 dark:hover:bg-teal-300 dark:hover:text-teal-950"
+            className="group mt-4 inline-flex items-center gap-1 rounded-md py-1 text-sm font-medium text-mark transition-colors hover:text-teal-900 dark:hover:text-teal-200"
           >
-            展開看每個方向的技術與作品
-            <ChevronDown className="h-4 w-4" />
+            展開 {areas.length} 個方向・{skillCount} 項技術
+            <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
           </button>
         </div>
       )}
