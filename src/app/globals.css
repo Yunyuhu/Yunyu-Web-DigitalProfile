@@ -168,6 +168,12 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* 換行時不留孤字：讓每行長度平均（balance），最後一行就不會只剩一兩個字。
+     pretty 以「詞」為單位，擋不住中文逐字斷行的孤字，所以中文內容用 balance；
+     瀏覽器只會平衡 6 行以內的段落，更長的段落照一般方式換行。電腦與手機都適用 */
+  p, li, dd, dt, figcaption, blockquote, h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
   /* 用鍵盤操作時的焦點框：青綠色 2px，晝夜都看得清楚；元件自己有 focus-visible 樣式的照舊 */
   :focus-visible {
     outline: 2px solid var(--mark);
