@@ -8,7 +8,6 @@ import { introParagraphs, introCards } from "@/data/intro";
 import Highlighted from "@/components/Highlighted";
 import IntroCards from "@/components/IntroCards";
 import SkillMap from "@/components/SkillMap";
-import DecodeText from "@/components/DecodeText";
 import { Fragment } from "@/components/Fragments";
 import ResumeButton from "@/components/ResumeButton";
 
@@ -425,8 +424,8 @@ export default function About() {
     <div className="w-full h-full bg-white flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
       <div className="flex flex-col w-full">
         <div className="flex flex-wrap items-center justify-between gap-3 max-w-5xl">
-          <h1 className="min-w-0 text-2xl font-bold">
-            關於我 / <DecodeText text="About me" /><Fragment id="about" />
+          <h1 className="min-w-0 text-2xl font-semibold text-ink">
+            關於我 / About me<Fragment id="about" />
           </h1>
           <ResumeButton />
         </div>

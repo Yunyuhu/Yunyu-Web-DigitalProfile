@@ -1,7 +1,6 @@
 "use client";
 
 import CircularGallery from "@/components/TextAnimations/CircularGallery";
-import DecodeText from "@/components/DecodeText";
 import { Fragment } from "@/components/Fragments";
 import KeywordPop from "@/components/KeywordPop";
 import { Croissant, Drumstick, MapPinned, Sparkles, Users, Wine } from "lucide-react";
@@ -12,8 +11,8 @@ export default function Interests() {
     <div className="w-full h-full bg-white flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
       
       <div className="flex flex-col w-full">
-        <h1 className="max-h-full w-full max-w-5xl text-2xl font-bold">
-          興趣 / <DecodeText text="Interests" /><Fragment id="interests" />
+        <h1 className="max-h-full w-full max-w-5xl text-2xl font-semibold text-ink">
+          興趣 / Interests<Fragment id="interests" />
         </h1>
         {/* 帶虛線的關鍵字，滑過或點一下會冒出小圖示 */}
         <h3 className="text-sm text-gray-600 mt-2 leading-relaxed">
