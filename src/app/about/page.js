@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Briefcase, FlaskConical, Trophy, Users } from "lucide-react";
 import { introParagraphs, introCards } from "@/data/intro";
 import Highlighted from "@/components/Highlighted";
+import { display } from "@/lib/fonts";
 import IntroCards from "@/components/IntroCards";
 import SkillMap from "@/components/SkillMap";
 import { Fragment } from "@/components/Fragments";
@@ -118,6 +119,37 @@ const YearGroups = ({ items }) => {
     </div>
   );
 };
+
+// 學歷由新到舊，橫向三欄；en 是給外國招募方看的英文名稱
+const EDUCATION = [
+  {
+    period: "2023–2026",
+    school: "國立政治大學",
+    program: "數位內容碩士學位學程",
+    en: "M.S. Student, Digital Content and Technologies",
+    gpa: "4.3",
+    grade: "A+",
+    notes: ["資訊科學系 × 傳播學院（雙指導教授制）", "曾任媒體心理實驗室（林日璇教授）與 MR 創意實驗室（周嘉年教授）研究助理"],
+  },
+  {
+    period: "2026.01–2026.06",
+    school: "北京清華大學",
+    program: "美術學院信息藝術設計系 交換研修",
+    en: "Exchange Study, Information Art & Design, Tsinghua University",
+    gpa: "4.0",
+    grade: "A",
+    notes: ["參與未來實驗室 Future Lab"],
+  },
+  {
+    period: "2019–2023",
+    school: "輔仁大學",
+    program: "資訊管理學系 學士",
+    en: "B.S. in Information Management, Fu Jen Catholic University",
+    gpa: "3.8",
+    grade: "A",
+    notes: ["修畢電子商務學分學程、跨域醫療服務設計思考微學程"],
+  },
+];
 
 const TABS = [
   { value: "work", label: "工作與教學", icon: Briefcase },
@@ -438,39 +470,26 @@ export default function About() {
       <div className="sm:px-2 py-8 space-y-8 text-ink w-full max-w-5xl">
         <Introduction />
 
-        {/* Education */}
+        {/* 學歷：橫向三欄，細直線分隔、不加外框；GPA 用書卷襯線的大數字，手機上改成上下三段。
+            三欄共用同樣的列高（subgrid），英文校名行數不同時，GPA 仍對齊在同一條線上 */}
         <section>
-          <h2 className="font-semibold mb-3">學歷 / Education</h2>
-          <div className="space-y-3">
-            {[
-              {
-                school: "國立政治大學 數位內容碩士學位學程｜GPA 4.3（A+）",
-                period: "2023–2026",
-                en: "M.S. Student, Graduate Program in Digital Content and Technologies, National Chengchi University",
-                note: ["資訊科學系 × 傳播學院（雙指導教授制）", "曾任媒體心理實驗室（林日璇教授）與 MR 創意實驗室（周嘉年教授）研究助理"],
-              },
-              {
-                school: "北京清華大學 美術學院信息藝術設計系 交換研修｜GPA 4.0（A）",
-                period: "2026.01–2026.06",
-                en: "Exchange Study, Dept. of Information Art & Design, Academy of Arts & Design, Tsinghua University",
-                note: "參與未來實驗室 Future Lab",
-              },
-              {
-                school: "輔仁大學 資訊管理學系 學士｜GPA 3.8（A）",
-                period: "2019–2023",
-                en: "B.S. in Information Management, Fu Jen Catholic University",
-                note: "修畢電子商務學分學程、跨域醫療服務設計思考微學程",
-              },
-            ].map((edu) => (
-              <div key={edu.school} className="p-4 rounded-xl border border-line bg-sheet">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                  <p className="text-sm text-ink font-semibold">{edu.school}</p>
-                  <p className="text-xs text-ink-3 shrink-0 tabular-nums">{edu.period}</p>
-                </div>
-                <p className="text-sm text-ink-3 mt-0.5">{edu.en}</p>
-                {[].concat(edu.note ?? []).map((note) => (
-                  <p key={note} className="text-sm text-ink-2 mt-1">{note}</p>
-                ))}
+          <h2 className="font-semibold mb-4">學歷 / Education</h2>
+          <div className="grid divide-y divide-line sm:grid-cols-3 sm:grid-rows-[repeat(6,auto)] sm:divide-x sm:divide-y-0">
+            {EDUCATION.map((edu) => (
+              <div key={edu.school} className="py-4 first:pt-0 last:pb-0 sm:row-span-6 sm:grid sm:grid-rows-subgrid sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+                <p className="text-xs font-semibold text-mark tabular-nums">{edu.period}</p>
+                <p className="mt-1.5 text-sm font-semibold text-ink">{edu.school}</p>
+                <p className="text-sm text-ink-2">{edu.program}</p>
+                <p className="mt-0.5 text-xs leading-snug text-ink-3">{edu.en}</p>
+                <p className="mt-3 flex items-baseline gap-1.5">
+                  <span className={`${display.className} text-3xl leading-none text-ink tabular-nums`}>{edu.gpa}</span>
+                  <span className="text-xs text-ink-3">GPA（{edu.grade}）</span>
+                </p>
+                <ul className="mt-2.5 space-y-1 text-xs leading-relaxed text-ink-2">
+                  {edu.notes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
@@ -479,7 +498,7 @@ export default function About() {
         {/* Skills & Research：方向與技術互相對應，滑過任一邊會畫出連線 */}
         <section>
           <h2 className="font-semibold">專長與研究方向 / Skills & Research</h2>
-          <p className="text-xs text-ink-3 mt-1 mb-4">展開技能樹後，點選方向查看說明與相關專案；滑過技術，看它用在哪些方向。</p>
+          <p className="text-xs text-ink-3 mt-1 mb-4">展開後點選方向，查看說明與相關專案；滑過技術，看它用在哪些方向。</p>
           <SkillMap areas={focusAreas} groups={skillGroups} />
         </section>
 
