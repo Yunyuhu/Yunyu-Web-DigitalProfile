@@ -84,13 +84,13 @@ export default function Research() {
   const spanClasses = getSpanClasses(research.length);
 
   return (
-      <div className="w-full h-full bg-white flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
+      <div className="w-full h-full bg-sheet text-ink flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
         <div className="flex flex-col w-full">
           <h1 className="text-2xl font-semibold text-ink">研究與活動 / Research and Activities<Fragment id="research" /></h1>
-          <h3 className="text-sm text-gray-600 mt-2">
+          <h3 className="text-sm text-ink-2 mt-2">
           探索科技與設計交會的邊界，在不同場域和切角中實踐。
           </h3>
-          <div className="w-full h-px bg-gray-200 mt-4" />
+          <div className="w-full h-px bg-line mt-4" />
         </div>
   
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mt-6 pb-4 w-full auto-rows-[1fr]">
