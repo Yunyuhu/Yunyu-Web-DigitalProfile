@@ -18,10 +18,20 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "🍃胡芸毓的數位履歷💚",
-  description: "這裡有一顆硬硬的肝，看起來很好用☕️",
+// 分頁標題與分享描述：貼到 LinkedIn、通訊軟體時的預覽也是這兩行
+const SITE_TITLE = "胡芸毓的數位履歷｜AI 應用開發・技術型 PM";
+const SITE_DESCRIPTION = "具人機互動研究背景的 AI 應用開發者，也在團隊專案中擔任 PM，習慣從需求釐清、系統實作到資料分析一路做完。";
 
+export const metadata = {
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "胡芸毓的數位履歷",
+    locale: "zh_TW",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }) {
