@@ -31,11 +31,11 @@ const Stats = ({ items }) => (
   </dl>
 );
 
-// 成果清單：獎項、發表等，一列一項；列與列靠間距分開，不畫橫線
+// 成果清單：獎項、發表等，一列一項；左右兩欄，列與列之間用細橫線分開才對得齊（上下不另加框線）
 const List = ({ items }) => (
-  <ul className="space-y-3">
+  <ul className="divide-y divide-line">
     {items.map((item) => (
-      <li key={item.label} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
+      <li key={item.label} className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[10rem_1fr] sm:gap-4">
         <span className="font-semibold text-mark">{item.value}</span>
         <span className="text-sm leading-relaxed text-ink-2">{item.label}</span>
       </li>
@@ -43,11 +43,11 @@ const List = ({ items }) => (
   </ul>
 );
 
-// 範圍：場域、對象、範圍等，左標籤、右內容；列與列靠間距分開，不畫橫線
+// 範圍：場域、對象、範圍等，左標籤、右內容；列與列之間用細橫線分開，左右兩欄才對得齊（上下不另加框線）
 const Scope = ({ items }) => (
-  <dl className="space-y-4">
+  <dl className="divide-y divide-line">
     {items.map((item) => (
-      <div key={item.label} className="grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4">
+      <div key={item.label} className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[7rem_1fr] sm:gap-4">
         <dt className="pt-0.5 text-xs font-medium text-mark">{item.label}</dt>
         <dd>
           <p className="font-semibold leading-snug text-ink">{item.value}</p>
@@ -76,11 +76,11 @@ const Methods = ({ items }) => (
   </ol>
 );
 
-// 流程：每一步寫做了什麼、用了什麼；步驟編號就是結構，步驟之間不畫橫線
+// 流程：每一步寫做了什麼、用了什麼；左邊步驟、右邊說明，步驟之間用細橫線分開才對得齊（上下不另加框線）
 const Flow = ({ steps }) => (
-  <ol className="space-y-5">
+  <ol className="divide-y divide-line">
     {steps.map((step, i) => (
-      <li key={step.title} className="grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-4">
+      <li key={step.title} className="grid gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-4">
         <div className="flex items-start gap-2.5">
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-semibold tabular-nums text-white dark:bg-teal-300 dark:text-teal-950">
             {i + 1}
