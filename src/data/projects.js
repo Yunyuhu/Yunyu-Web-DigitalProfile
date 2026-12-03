@@ -17,7 +17,6 @@ import RobotsImg from "@/image/projects/jellyfish-lizard-robots-cover.png";
 import RobotsPhotoImg from "@/image/projects/jellyfish-lizard-robots.jpg";
 import RobotJellyArchImg from "@/image/projects/robot-architecture-jellyfish.png";
 import RobotLizardArchImg from "@/image/projects/robot-architecture-lizard.png";
-import Jelly3DImg from "@/image/projects/jellyfish-3d-models.png";
 import MedicalReviewImg from "@/image/projects/medical-review.png";
 import FoodRescueImg from "@/image/projects/food-rescue.png";
 import QuantTradingImg from "@/image/projects/quant-trading.png";
@@ -786,12 +785,6 @@ const allProjects = [
             src: RobotLizardArchImg,
             alt: "蜥蜴機器人系統架構：Arduino 控制伺服馬達與鼓風機；伺服馬達帶動木偶結構，彈簧回彈讓頭與雙手晃動；鼓風機送風把舌頭吹出",
             caption: "蜥蜴機器人的系統架構。上方是頭與雙手，下方是舌頭。"
-          },
-          {
-            type: "image",
-            src: Jelly3DImg,
-            alt: "水母頭（尺寸修訂版）與齒輪的 3D 模型線框",
-            caption: "水母頭與齒輪的 3D 模型。水母頭經過尺寸修訂，之後又做出新版。"
           },
           {
             type: "table",
