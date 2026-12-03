@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { NOTE } from "@/components/Fragments";
+import { handwriting } from "@/lib/fonts";
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 export const EASTER_EGG_EVENT = "yunyu:easter-egg";
-const mono = "font-[family-name:var(--font-geist-mono)]";
 
-// 彩蛋「藍圖模式」：輸入 ↑↑↓↓←→←→BA，或連點頭像五下開啟；全站疊上格線、游標旁顯示座標。
-// 再觸發一次或按 Esc 關閉
+// 彩蛋「藍圖模式」：輸入 ↑↑↓↓←→←→BA，或連點頭像五下開啟；全站疊上方格紙的格線、游標旁顯示座標，
+// 下方冒出一張手寫便條。再觸發一次或按 Esc 關閉
 export default function EasterEgg() {
   const [on, setOn] = useState(false);
   const [cursor, setCursor] = useState(null);
@@ -71,7 +72,7 @@ export default function EasterEgg() {
               <div className="absolute inset-x-0 h-px bg-teal-500/40" style={{ top: cursor.y }} />
               <div className="absolute inset-y-0 w-px bg-teal-500/40" style={{ left: cursor.x }} />
               <span
-                className={`${mono} absolute rounded bg-[#0b1517] px-1.5 py-0.5 text-[10px] text-teal-200`}
+                className="absolute rounded-md bg-sheet px-1.5 py-0.5 text-[11px] text-ink-2 tabular-nums ring-1 ring-line"
                 style={{ top: cursor.y + 10, left: cursor.x + 10 }}
               >
                 x:{Math.round(cursor.x)} y:{Math.round(cursor.y)}
@@ -79,17 +80,18 @@ export default function EasterEgg() {
             </>
           )}
 
-          {/* 終端機訊息 */}
+          {/* 手寫便條 */}
           <div className="absolute inset-x-0 bottom-4 flex justify-center px-4">
             <motion.div
               role="status"
-              initial={{ y: 16 }}
+              initial={{ y: 8 }}
               animate={{ y: 0 }}
-              className={`${mono} max-w-sm rounded-lg bg-[#0b1517] px-4 py-3 text-xs leading-relaxed text-teal-200 shadow-lg ring-1 ring-teal-400/30`}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className={`max-w-sm ${NOTE}`}
             >
-              <p>&gt; blueprint mode: on</p>
-              <p>&gt; 你找到彩蛋了，謝謝你這麼仔細地逛 🍃</p>
-              <p className="text-slate-400">&gt; 按 Esc 或再觸發一次即可關閉</p>
+              <p className={`${handwriting.className} text-lg text-ink`}>藍圖模式</p>
+              <p className="mt-1 leading-relaxed">你找到彩蛋了，謝謝你這麼仔細地逛。</p>
+              <p className="mt-1 text-xs text-ink-3">按 Esc 或再觸發一次就會關閉</p>
             </motion.div>
           </div>
         </motion.div>
