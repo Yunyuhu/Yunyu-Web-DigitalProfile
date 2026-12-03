@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Briefcase, FlaskConical, Trophy, Users } from "lucide-react";
 import { introParagraphs, introCards } from "@/data/intro";
 import Highlighted from "@/components/Highlighted";
-import { display } from "@/lib/fonts";
 import IntroCards from "@/components/IntroCards";
 import SkillMap from "@/components/SkillMap";
 import { Fragment } from "@/components/Fragments";
@@ -470,22 +469,21 @@ export default function About() {
       <div className="sm:px-2 py-8 space-y-8 text-ink w-full max-w-5xl">
         <Introduction />
 
-        {/* 學歷：橫向三欄，細直線分隔、不加外框；GPA 用書卷襯線的大數字，手機上改成上下三段。
-            三欄共用同樣的列高（subgrid），英文校名行數不同時，GPA 仍對齊在同一條線上 */}
+        {/* 學歷：橫向三欄，每欄上方一條細線、不加外框也不用直分隔線；期間是灰色小字，GPA 是一行內文，
+            整區不用青綠色，留給下方真正要點的地方。三欄共用列高（subgrid），GPA 對齊在同一條線上；手機上改成上下三段 */}
         <section>
           <h2 className="font-semibold mb-4">學歷 / Education</h2>
-          <div className="grid divide-y divide-line sm:grid-cols-3 sm:grid-rows-[repeat(6,auto)] sm:divide-x sm:divide-y-0">
+          <div className="grid gap-x-10 gap-y-6 sm:grid-cols-3 sm:grid-rows-[repeat(6,auto)]">
             {EDUCATION.map((edu) => (
-              <div key={edu.school} className="py-4 first:pt-0 last:pb-0 sm:row-span-6 sm:grid sm:grid-rows-subgrid sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0">
-                <p className="text-xs font-semibold text-mark tabular-nums">{edu.period}</p>
-                <p className="mt-1.5 text-sm font-semibold text-ink">{edu.school}</p>
+              <div key={edu.school} className="border-t border-line pt-4 sm:row-span-6 sm:grid sm:grid-rows-subgrid sm:gap-y-0">
+                <p className="text-xs text-ink-3 tabular-nums">{edu.period}</p>
+                <p className="mt-1 text-sm font-semibold text-ink">{edu.school}</p>
                 <p className="text-sm text-ink-2">{edu.program}</p>
                 <p className="mt-0.5 text-xs leading-snug text-ink-3">{edu.en}</p>
-                <p className="mt-3 flex items-baseline gap-1.5">
-                  <span className={`${display.className} text-3xl leading-none text-ink tabular-nums`}>{edu.gpa}</span>
-                  <span className="text-xs text-ink-3">GPA（{edu.grade}）</span>
+                <p className="mt-2 text-sm text-ink-2">
+                  GPA <span className="font-semibold text-ink tabular-nums">{edu.gpa}</span>（{edu.grade}）
                 </p>
-                <ul className="mt-2.5 space-y-1 text-xs leading-relaxed text-ink-2">
+                <ul className="mt-2 space-y-1 text-xs leading-relaxed text-ink-3">
                   {edu.notes.map((note) => (
                     <li key={note}>{note}</li>
                   ))}
@@ -497,8 +495,7 @@ export default function About() {
 
         {/* Skills & Research：方向與技術互相對應，滑過任一邊會畫出連線 */}
         <section>
-          <h2 className="font-semibold">專長與研究方向 / Skills & Research</h2>
-          <p className="text-xs text-ink-3 mt-1 mb-4">展開後點選方向，查看說明與相關專案；滑過技術，看它用在哪些方向。</p>
+          <h2 className="font-semibold mb-4">專長與研究方向 / Skills & Research</h2>
           <SkillMap areas={focusAreas} groups={skillGroups} />
         </section>
 
