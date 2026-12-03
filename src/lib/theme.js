@@ -1,10 +1,10 @@
 // 晝夜模式：預設跟隨訪客系統的深淺色，側欄的切換鈕可手動改，選擇記在 localStorage。
 // 一頁式履歷（/resume）一律淺色，列印才不會出問題。
 //
-// THEME_READY：全站各頁都補好夜間樣式之前維持 false，訪客看到的一律是淺色、也看不到切換鈕，
-// 線上不會出現一半深色一半白底的頁面。開發時在網址加 ?theme=dark 或 ?theme=light 預覽，
-// 同一個分頁內換頁會沿用（記在 sessionStorage），這時切換鈕也會出現
-export const THEME_READY = false;
+// THEME_READY：全站各頁都有夜間樣式了，所以是 true，訪客會跟隨系統、也看得到切換鈕。
+// 之後若新增頁面還沒做夜間樣式，可以先改回 false，訪客就一律看到淺色。
+// 開發時在網址加 ?theme=dark 或 ?theme=light 可以強制預覽，同一個分頁內換頁會沿用（記在 sessionStorage）
+export const THEME_READY = true;
 
 const STORE_KEY = "theme";
 const PREVIEW_KEY = "theme-preview";
