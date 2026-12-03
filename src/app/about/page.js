@@ -469,28 +469,46 @@ export default function About() {
       <div className="sm:px-2 py-8 space-y-8 text-ink w-full max-w-5xl">
         <Introduction />
 
-        {/* 學歷：橫向三欄，每欄上方一條細線、不加外框也不用直分隔線；期間是灰色小字，GPA 是一行內文，
-            整區不用青綠色，留給下方真正要點的地方。三欄共用列高（subgrid），GPA 對齊在同一條線上；手機上改成上下三段 */}
+        {/* 學歷：橫向三欄，用細豎線分隔、不加外框；期間是灰色小字，GPA 是一行內文，整區不用青綠色。
+            上方一條「現在 → 2019」的細時間線：捲到這裡時線由左往右畫出，三欄跟著由今到古依序淡入，只播一次。
+            三欄共用列高（subgrid），GPA 對齊在同一條線上；手機上改成上下三段 */}
         <section>
           <h2 className="font-semibold mb-4">學歷 / Education</h2>
-          <div className="grid gap-x-10 gap-y-6 sm:grid-cols-3 sm:grid-rows-[repeat(6,auto)]">
-            {EDUCATION.map((edu) => (
-              <div key={edu.school} className="border-t border-line pt-4 sm:row-span-6 sm:grid sm:grid-rows-subgrid sm:gap-y-0">
-                <p className="text-xs text-ink-3 tabular-nums">{edu.period}</p>
-                <p className="mt-1 text-sm font-semibold text-ink">{edu.school}</p>
-                <p className="text-sm text-ink-2">{edu.program}</p>
-                <p className="mt-0.5 text-xs leading-snug text-ink-3">{edu.en}</p>
-                <p className="mt-2 text-sm text-ink-2">
-                  GPA <span className="font-semibold text-ink tabular-nums">{edu.gpa}</span>（{edu.grade}）
-                </p>
-                <ul className="mt-2 space-y-1 text-xs leading-relaxed text-ink-3">
-                  {edu.notes.map((note) => (
-                    <li key={note}>{note}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <motion.div initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.3 }}>
+            <div aria-hidden="true" className="mb-4 flex items-center gap-3 text-xs text-ink-3">
+              <span>現在</span>
+              <motion.span
+                className="h-px flex-1 origin-left bg-line"
+                variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } } }}
+              />
+              <span className="tabular-nums">2019</span>
+            </div>
+            <div className="grid divide-y divide-line sm:grid-cols-3 sm:grid-rows-[repeat(6,auto)] sm:divide-x sm:divide-y-0">
+              {EDUCATION.map((edu, i) => (
+                <motion.div
+                  key={edu.school}
+                  variants={{
+                    hidden: { opacity: 0, y: 8 },
+                    shown: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.2 + i * 0.15, ease: [0.22, 1, 0.36, 1] } },
+                  }}
+                  className="py-4 first:pt-0 last:pb-0 sm:row-span-6 sm:grid sm:grid-rows-subgrid sm:gap-y-0 sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0"
+                >
+                  <p className="text-xs text-ink-3 tabular-nums">{edu.period}</p>
+                  <p className="mt-1 text-sm font-semibold text-ink">{edu.school}</p>
+                  <p className="text-sm text-ink-2">{edu.program}</p>
+                  <p className="mt-0.5 text-xs leading-snug text-ink-3">{edu.en}</p>
+                  <p className="mt-2 text-sm text-ink-2">
+                    GPA <span className="font-semibold text-ink tabular-nums">{edu.gpa}</span>（{edu.grade}）
+                  </p>
+                  <ul className="mt-2 space-y-1 text-xs leading-relaxed text-ink-3">
+                    {edu.notes.map((note) => (
+                      <li key={note}>{note}</li>
+                    ))}
+                  </ul>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </section>
 
         {/* Skills & Research：方向與技術互相對應，滑過任一邊會畫出連線 */}
