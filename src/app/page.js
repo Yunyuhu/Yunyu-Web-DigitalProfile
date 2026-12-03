@@ -9,21 +9,31 @@ import TrueFocus from "@/components/TextAnimations/TrueFocus";
 import ResumeButton from "@/components/ResumeButton";
 import { handwriting } from "@/lib/fonts";
 import { DOTS } from "@/lib/notebook";
+import useSiteStats from "@/lib/useSiteStats";
+
+// 點愛心後輪流出現的手寫小語
+const NOTES = ["謝謝你看到這裡", "這顆心我收下了", "祝你今天一切順利", "有想聊的，歡迎寄信給我", "再點也可以，我都收著"];
 
 // 首頁是筆記本的扉頁：點格紙上一句對焦動畫、手寫副標，下方是可以點的 3D 愛心。
 // 作品留給專案頁，這裡只放「下載履歷」和「寄信給我」兩個動作
 export default function Home() {
-  const [hearts, setHearts] = useState(0);
+  const [mine, setMine] = useState(0); // 這次瀏覽自己點了幾下
   const [pops, setPops] = useState([]);
   const popId = useRef(0);
+  const stats = useSiteStats();
 
-  // 每點一下愛心，上方跳出一個 +1 再淡掉；計數只在這次瀏覽有效
+  // 愛心：每點一下送一筆 GA4 事件（heart_click），下方換一句手寫小語，上方跳出 +1。
+  // 累計數字來自 /api/stats（GA4 有幾小時延遲，加上快取 30 分鐘），自己剛點的先直接加上去；
+  // 讀不到統計、或總數還是 0 時不顯示數字，只留小語
   const addHeart = () => {
-    setHearts((n) => n + 1);
+    window.gtag?.("event", "heart_click");
+    setMine((n) => n + 1);
     const id = ++popId.current;
     setPops((list) => [...list, id]);
     setTimeout(() => setPops((list) => list.filter((x) => x !== id)), 700);
   };
+  const total = typeof stats?.hearts === "number" ? stats.hearts + mine : null;
+  const note = mine === 0 ? "按一下，送我一顆心" : NOTES[(mine - 1) % NOTES.length];
 
   return (
     <div className={`flex w-full min-h-[70vh] items-center justify-center rounded-2xl bg-sheet px-6 py-16 lg:h-full ${DOTS}`}>
@@ -53,9 +63,11 @@ export default function Home() {
               ))}
             </AnimatePresence>
           </motion.button>
-          <p className={`${handwriting.className} mt-1 text-base text-ink-3`} aria-live="polite">
-            收到 {hearts} 顆心
+          <p className={`${handwriting.className} mt-1 text-base text-ink-2`} aria-live="polite">
+            {note}
           </p>
+          {/* 先留好一行的高度，數字出現時下方按鈕不會跳動 */}
+          <p className="mt-0.5 h-4 text-xs text-ink-3 tabular-nums">{total > 0 && `累計收到 ${total.toLocaleString("zh-TW")} 顆心`}</p>
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
