@@ -14,7 +14,11 @@ const TrueFocus = ({
   className = "",
 }) => {
   const words = sentence.split(" ");
-  const reduceMotion = useReducedMotion();
+  // 伺服器不知道訪客是否開啟「減少動態效果」，先照一般版輸出；掛載後才換成實際設定，
+  // 讓 React 重新畫一次（hydration 時不會修正 style，直接用 useReducedMotion 會卡在模糊）
+  const prefersReduced = useReducedMotion();
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => setReduceMotion(Boolean(prefersReduced)), [prefersReduced]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [lastActiveIndex, setLastActiveIndex] = useState(null);
   const containerRef = useRef(null);
