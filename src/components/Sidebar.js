@@ -62,7 +62,7 @@ export default function Sidebar() {
   // 桌機：側欄和右側頁面一樣固定在視窗高度內；螢幕較矮時自動縮小（short），仍放不下才在側欄內捲動
   return (
     <div className="w-full lg:w-[320px] lg:min-w-[320px] lg:h-full lg:overflow-y-auto lg:[scrollbar-width:thin] rounded-2xl bg-sheet text-ink flex
-    justify-start items-center flex-col p-5 sm:p-6 lg:p-[30px] lg:pt-[clamp(30px,9vh,80px)]">
+    justify-start items-center flex-col p-5 sm:p-6 lg:p-8 lg:pt-[clamp(32px,9vh,80px)]">
 
       <div className="relative flex flex-col items-center w-full lg:w-auto">
         <Link
