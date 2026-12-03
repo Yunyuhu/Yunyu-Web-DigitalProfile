@@ -10,6 +10,46 @@
   }
 }
 
+/* 研究筆記本的紙與墨：晝夜各一套。元件寫 bg-sheet、text-ink 這類名稱，切換夜間時自動換色，不必每處加 dark:
+   paper 是頁面底（側欄與內容面板後面），sheet 是面板，sheet-2 是面板上的淺一階（滑過、選取）；
+   ink 是內文，ink-2 次要文字，ink-3 註記；line 是細線；mark 是青綠重點字，mark-soft 是青綠淡底 */
+:root {
+  --paper-high: #dee9ea;
+  --paper-low: #f2f2f2;
+  --sheet: #ffffff;
+  --sheet-2: #f3f6f6;
+  --ink: #1b2425;
+  --ink-2: #4a5657;
+  --ink-3: #66726f;
+  --line: rgb(19 78 74 / 0.1);
+  --mark: #0f766e;
+  --mark-soft: #e3f1f2;
+}
+
+.dark {
+  --paper-high: #0f1819;
+  --paper-low: #0a1011;
+  --sheet: #131c1d;
+  --sheet-2: #1a2526;
+  --ink: #e4eceb;
+  --ink-2: #a8b6b5;
+  --ink-3: #849391;
+  --line: rgb(204 251 241 / 0.1);
+  --mark: #5eead4;
+  --mark-soft: rgb(45 212 191 / 0.12);
+}
+
+@theme inline {
+  --color-sheet: var(--sheet);
+  --color-sheet-2: var(--sheet-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-mark: var(--mark);
+  --color-mark-soft: var(--mark-soft);
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
