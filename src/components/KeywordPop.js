@@ -17,7 +17,7 @@ export default function KeywordPop({ icon: Icon, children }) {
     <span
       onMouseEnter={pop}
       onClick={pop}
-      className="relative cursor-pointer border-b border-dashed border-teal-400 font-medium text-teal-700"
+      className="relative cursor-pointer border-b border-dashed border-teal-400 font-medium text-teal-700 dark:border-teal-300/60 dark:text-teal-300"
     >
       {children}
       <AnimatePresence>
@@ -30,7 +30,7 @@ export default function KeywordPop({ icon: Icon, children }) {
             transition={{ duration: 0.9, ease: "easeOut" }}
             className="pointer-events-none absolute left-1/2 top-0 -ml-2.5"
           >
-            <Icon className="h-5 w-5 text-teal-600" />
+            <Icon className="h-5 w-5 text-teal-600 dark:text-teal-300" />
           </motion.span>
         ))}
       </AnimatePresence>

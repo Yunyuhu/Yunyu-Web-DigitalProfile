@@ -1,4 +1,5 @@
 import { useRef, useEffect, useState } from 'react'
+import { handwriting } from '@/lib/fonts'
 import {
   Renderer,
   Camera,
@@ -21,7 +22,7 @@ import Painting6 from "@/image/interests/alcohol.jpg"
 const DEFAULT_ITEMS = [
   { image: Painting1.src, text: 'Croissant 🥐' },
   { image: Painting2.src, text: 'DCT 🎃' },
-  { image: Painting3.src, text: 'Spider🕷️' },
+  { image: Painting3.src, text: 'Spider 🕷️' },
   { image: Painting4.src, text: 'Sunset & bird 🪶' },
   { image: Painting5.src, text: 'Eye ball 👀' },
   { image: Painting6.src, text: 'Alcohol 🍸' },
@@ -251,7 +252,7 @@ class Media {
       renderer: this.renderer,
       text: this.text,
       textColor: this.textColor,
-      fontFamily: this.font
+      font: this.font
     })
   }
   update(scroll, direction) {
@@ -494,18 +495,39 @@ function PhotoGrid({ items }) {
   )
 }
 
-// 3D 彎曲輪播。換頁的淡入（約 0.4 秒）播完才建立 3D 場景，初始化的運算不會讓換頁卡一下，建好後再淡入；
+// 照片下的說明用手寫字；顏色跟著晝夜切換（白天深青、夜間淺青）。
+// 字串要以字級開頭：createTextTexture 用 parseInt 讀字級來決定說明的高度
+const CAPTION_FONT = `46px ${handwriting.style.fontFamily}`
+const CAPTION_COLOR = { light: '#115e59', dark: '#99f6e4' }
+
+// 目前是不是夜間模式，切換時跟著更新（說明文字畫在 3D 場景裡，要重建才會換色）
+function useDarkMode() {
+  const [dark, setDark] = useState(false)
+  useEffect(() => {
+    const root = document.documentElement
+    const update = () => setDark(root.classList.contains('dark'))
+    update()
+    const observer = new MutationObserver(update)
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] })
+    return () => observer.disconnect()
+  }, [])
+  return dark
+}
+
+// 3D 彎曲輪播。換頁的淡入（約 0.4 秒）播完、手寫字載入後才建立 3D 場景，初始化的運算不會讓換頁卡一下，建好後再淡入；
 // 瀏覽器不支援 WebGL、或建立時出錯，就改顯示照片格
 export default function CircularGallery({
   items,
   bend = 3,
-  textColor = "#2a585b",
+  textColor,
   borderRadius = 0.05,
-  font = "bold 50px DM Sans"
+  font = CAPTION_FONT
 }) {
   const containerRef = useRef(null)
   const [ready, setReady] = useState(false)
   const [fallback, setFallback] = useState(false)
+  const dark = useDarkMode()
+  const color = textColor ?? (dark ? CAPTION_COLOR.dark : CAPTION_COLOR.light)
 
   useEffect(() => {
     if (!canUseWebGL()) {
@@ -513,16 +535,25 @@ export default function CircularGallery({
       return
     }
     let app
-    const timer = setTimeout(() => {
+    let cancelled = false
+    const build = () => {
+      if (cancelled) return
       try {
-        app = new App(containerRef.current, { items, bend, textColor, borderRadius, font })
+        app = new App(containerRef.current, { items, bend, textColor: color, borderRadius, font })
         setReady(true)
       } catch (error) {
         console.error(error)
         setFallback(true)
       }
+    }
+    // 字型最多等 1.5 秒，載不到就用備用字型照樣建立
+    const timer = setTimeout(() => {
+      Promise.race([document.fonts.load(font), new Promise((resolve) => setTimeout(resolve, 1500))])
+        .catch(() => {})
+        .then(build)
     }, 450)
     return () => {
+      cancelled = true
       clearTimeout(timer)
       try {
         app?.destroy()
@@ -530,7 +561,7 @@ export default function CircularGallery({
         // 場景只建了一半時，清理失敗也不影響換頁
       }
     }
-  }, [items, bend, textColor, borderRadius, font])
+  }, [items, bend, color, borderRadius, font])
 
   if (fallback) return <PhotoGrid items={items && items.length ? items : DEFAULT_ITEMS} />
 
