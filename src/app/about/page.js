@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Briefcase, FlaskConical, Trophy, Users } from "lucide-react";
 import { introParagraphs, introCards } from "@/data/intro";
 import Highlighted from "@/components/Highlighted";
 import IntroCards from "@/components/IntroCards";
@@ -19,7 +19,7 @@ const ProjectLink = ({ href }) => (
     target="_blank"
     rel="noopener"
     aria-label="查看專案（開新分頁）"
-    className="group shrink-0 inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-teal-200 p-1.5 sm:px-3 sm:py-1 text-xs font-medium text-teal-700 transition-colors hover:bg-teal-50 hover:text-teal-900"
+    className="group shrink-0 inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-teal-200 p-1.5 sm:px-3 sm:py-1 text-xs font-medium text-mark transition-colors hover:bg-mark-soft dark:border-teal-300/30"
   >
     <span className="hidden sm:inline">查看專案</span>
     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -29,7 +29,7 @@ const ProjectLink = ({ href }) => (
 const Tags = ({ tags }) => (
   <div className="flex flex-wrap gap-2">
     {tags.map((tag) => (
-      <span key={tag} className="text-xs bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full">
+      <span key={tag} className="text-xs bg-mark-soft text-mark px-2 py-0.5 rounded-full">
         {tag}
       </span>
     ))}
@@ -38,7 +38,7 @@ const Tags = ({ tags }) => (
 
 // 日期小標籤：跨年的專案在年份分組裡標出完整期間
 const DatePill = ({ children }) => (
-  <span className="shrink-0 whitespace-nowrap rounded bg-gray-100 px-1.5 py-px text-xs text-gray-600 tabular-nums">
+  <span className="shrink-0 whitespace-nowrap rounded bg-sheet-2 px-1.5 py-px text-xs text-ink-2 tabular-nums">
     {children}
   </span>
 );
@@ -52,14 +52,14 @@ const fadeUp = (index) => ({
 // 單欄列表（工作與教學、研究與發表、社群參與）：外層分頁已經是框，條目之間只用細線分隔、不再包卡片；
 // 日期在標題左上方，和年份分組的年份同色呼應；下方依序是單位／說明、條列、標籤與「查看專案」
 const EntryList = ({ items }) => (
-  <ul className="divide-y divide-gray-100">
+  <ul className="divide-y divide-line">
     {items.map((item, index) => (
       <motion.li key={`${item.period ?? item.year}-${item.role ?? item.title}`} {...fadeUp(index)} className="group py-4 first:pt-0 last:pb-0">
-        <p className="text-xs font-semibold text-teal-800 tabular-nums">{item.period ?? item.year}</p>
-        <p className="mt-0.5 text-sm font-semibold text-gray-800 transition-colors group-hover:text-teal-800">{item.role ?? item.title}</p>
-        {(item.org ?? item.description) && <p className="text-sm text-gray-600 mt-0.5">{item.org ?? item.description}</p>}
+        <p className="text-xs font-semibold text-mark tabular-nums">{item.period ?? item.year}</p>
+        <p className="mt-0.5 text-sm font-semibold text-ink transition-colors group-hover:text-mark">{item.role ?? item.title}</p>
+        {(item.org ?? item.description) && <p className="text-sm text-ink-2 mt-0.5">{item.org ?? item.description}</p>}
         {(item.points ?? item.details)?.length > 0 && (
-          <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-gray-700 leading-relaxed">
+          <ul className="list-disc pl-5 mt-2 space-y-1 text-sm text-ink-2 leading-relaxed marker:text-ink-3">
             {(item.points ?? item.details).map((point) => (
               <li key={point}>{point}</li>
             ))}
@@ -90,19 +90,19 @@ const YearGroups = ({ items }) => {
     <div className="space-y-6">
       {groups.map((group) => (
         <section key={group.year}>
-          <h3 className="mb-2 flex items-center gap-3 text-sm font-semibold text-teal-800 tabular-nums">
+          <h3 className="mb-2 flex items-center gap-3 text-sm font-semibold text-mark tabular-nums">
             {group.year}
-            <span className="h-px flex-1 bg-gray-200" />
+            <span className="h-px flex-1 bg-line" />
           </h3>
           <ul className="space-y-3">
             {group.items.map((item) => (
               <motion.li key={item.title + item.description} {...fadeUp(index++)} className="group flex items-center justify-between gap-3 sm:gap-6">
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-gray-800 transition-colors group-hover:text-teal-800">
+                  <p className="text-sm font-semibold text-ink transition-colors group-hover:text-mark">
                     {item.title}
                     {item.year !== group.year && <span className="ml-2 align-middle"><DatePill>{item.year}</DatePill></span>}
                   </p>
-                  {item.description && <p className="text-sm text-gray-600 mt-0.5">{item.description}</p>}
+                  {item.description && <p className="text-sm text-ink-2 mt-0.5">{item.description}</p>}
                   {item.tags && (
                     <div className="mt-1.5">
                       <Tags tags={item.tags} />
@@ -120,10 +120,10 @@ const YearGroups = ({ items }) => {
 };
 
 const TABS = [
-  { value: "work", label: "💼 工作與教學" },
-  { value: "research", label: "🧪 研究與發表" },
-  { value: "awards", label: "🏆 獲獎展出" },
-  { value: "community", label: "🤝 社群參與" },
+  { value: "work", label: "工作與教學", icon: Briefcase },
+  { value: "research", label: "研究與發表", icon: FlaskConical },
+  { value: "awards", label: "獲獎展出", icon: Trophy },
+  { value: "community", label: "社群參與", icon: Users },
 ];
 
 // 自我介紹的兩種讀法：預設是精簡版，用卡片輪播把自述濃縮講完、佔固定高度；想細看再切到完整自述
@@ -138,7 +138,7 @@ const Introduction = () => {
     <section>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-semibold">自我介紹 / Introduction</h2>
-        <div role="group" aria-label="自我介紹的閱讀方式" className="inline-flex rounded-full border border-gray-200 p-0.5 text-xs">
+        <div role="group" aria-label="自我介紹的閱讀方式" className="inline-flex rounded-full border border-line p-0.5 text-xs">
           {INTRO_VIEWS.map((option) => (
             <button
               key={option.value}
@@ -146,7 +146,7 @@ const Introduction = () => {
               aria-pressed={view === option.value}
               onClick={() => setView(option.value)}
               className={`rounded-full px-3 py-1 font-medium transition-colors ${
-                view === option.value ? "bg-teal-600 text-white" : "text-gray-600 hover:text-teal-800"
+                view === option.value ? "bg-teal-600 text-white dark:bg-teal-300 dark:text-teal-950" : "text-ink-2 hover:text-mark"
               }`}
             >
               {option.label}
@@ -156,7 +156,7 @@ const Introduction = () => {
       </div>
       {view === "cards" && <IntroCards items={introCards} />}
       {view === "full" && (
-        <div className="space-y-3 text-sm text-gray-700 leading-relaxed">
+        <div className="space-y-3 text-sm text-ink-2 leading-relaxed">
           {introParagraphs.map((paragraph) => (
             <p key={paragraph}><Highlighted text={paragraph} /></p>
           ))}
@@ -421,7 +421,7 @@ export default function About() {
   };
 
   return (
-    <div className="w-full h-full bg-white flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
+    <div className="w-full h-full bg-sheet flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
       <div className="flex flex-col w-full">
         <div className="flex flex-wrap items-center justify-between gap-3 max-w-5xl">
           <h1 className="min-w-0 text-2xl font-semibold text-ink">
@@ -429,13 +429,13 @@ export default function About() {
           </h1>
           <ResumeButton />
         </div>
-        <h3 className="text-sm text-gray-600 mt-2">
+        <h3 className="text-sm text-ink-2 mt-2">
           從人與科技的互動中尋找靈感，這裡記錄著我一路走來的足跡。
         </h3>
-        <div className="w-full h-px bg-gray-200 mt-4" />
+        <div className="w-full h-px bg-line mt-4" />
       </div>
 
-      <div className="sm:px-2 py-8 space-y-8 text-gray-800 w-full max-w-5xl">
+      <div className="sm:px-2 py-8 space-y-8 text-ink w-full max-w-5xl">
         <Introduction />
 
         {/* Education */}
@@ -462,14 +462,14 @@ export default function About() {
                 note: "修畢電子商務學分學程、跨域醫療服務設計思考微學程",
               },
             ].map((edu) => (
-              <div key={edu.school} className="p-4 rounded-xl border border-gray-200 bg-white">
+              <div key={edu.school} className="p-4 rounded-xl border border-line bg-sheet">
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                  <p className="text-sm text-gray-800 font-semibold">{edu.school}</p>
-                  <p className="text-xs text-gray-500 shrink-0">{edu.period}</p>
+                  <p className="text-sm text-ink font-semibold">{edu.school}</p>
+                  <p className="text-xs text-ink-3 shrink-0 tabular-nums">{edu.period}</p>
                 </div>
-                <p className="text-sm text-gray-500 mt-0.5">{edu.en}</p>
+                <p className="text-sm text-ink-3 mt-0.5">{edu.en}</p>
                 {[].concat(edu.note ?? []).map((note) => (
-                  <p key={note} className="text-sm text-gray-700 mt-1">{note}</p>
+                  <p key={note} className="text-sm text-ink-2 mt-1">{note}</p>
                 ))}
               </div>
             ))}
@@ -479,7 +479,7 @@ export default function About() {
         {/* Skills & Research：方向與技術互相對應，滑過任一邊會畫出連線 */}
         <section>
           <h2 className="font-semibold">專長與研究方向 / Skills & Research</h2>
-          <p className="text-xs text-gray-500 mt-1 mb-4">展開技能樹後，點選分支查看說明與相關專案；滑過技術，看它支撐了哪些方向。</p>
+          <p className="text-xs text-ink-3 mt-1 mb-4">展開技能樹後，點選方向查看說明與相關專案；滑過技術，看它用在哪些方向。</p>
           <SkillMap areas={focusAreas} groups={skillGroups} />
         </section>
 
@@ -491,7 +491,7 @@ export default function About() {
               id="tab-select"
               value={activeTab}
               onChange={(e) => setActiveTab(e.target.value)}
-              className="w-full border border-gray-300 text-sm rounded-lg p-2 mb-4"
+              className="w-full border border-line bg-sheet text-ink text-sm rounded-lg p-2 mb-4"
             >
               {TABS.map((tab) => (
                 <option key={tab.value} value={tab.value}>{tab.label}</option>
@@ -501,13 +501,14 @@ export default function About() {
 
           {/* Desktop tabs：底線式分頁列，內容直接接在下方，不另外包框 */}
           <div className="hidden sm:block">
-            <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-none border-b border-gray-200 bg-transparent p-0 mb-5">
+            <TabsList className="flex h-auto w-full flex-wrap justify-start gap-1 rounded-none border-b border-line bg-transparent p-0 mb-5">
               {TABS.map((tab) => (
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="-mb-px h-auto flex-none rounded-none border-0 border-b-2 border-transparent px-3 pb-2 pt-1 text-gray-500 hover:text-gray-800 data-[state=active]:border-teal-600 data-[state=active]:bg-transparent data-[state=active]:text-teal-800 data-[state=active]:shadow-none"
+                  className="-mb-px h-auto flex-none gap-1.5 rounded-none border-0 border-b-2 border-transparent px-3 pb-2 pt-1 text-ink-3 hover:text-ink dark:text-ink-3 data-[state=active]:border-teal-600 data-[state=active]:bg-transparent data-[state=active]:text-mark data-[state=active]:shadow-none dark:data-[state=active]:border-teal-300 dark:data-[state=active]:bg-transparent dark:data-[state=active]:text-mark"
                 >
+                  <tab.icon aria-hidden="true" strokeWidth={1.75} />
                   {tab.label}
                 </TabsTrigger>
               ))}
