@@ -10,7 +10,7 @@ const Chips = ({ items, tone = "gray" }) => (
     {items.map((item) => (
       <li
         key={item}
-        className={`rounded-full px-2 py-0.5 text-[11px] ${tone === "teal" ? "border border-teal-200 bg-teal-50 text-teal-900" : "bg-gray-100 text-gray-700"}`}
+        className={`rounded-full px-2 py-0.5 text-[11px] ${tone === "teal" ? "border border-teal-200 bg-mark-soft text-teal-900 dark:border-teal-300/30 dark:text-teal-100" : "bg-sheet-2 text-ink-2"}`}
       >
         {item}
       </li>
@@ -20,12 +20,12 @@ const Chips = ({ items, tone = "gray" }) => (
 
 // 大數字，排成一條以細線分隔的數字帶（不用卡片），每個數字可以附自己的資料來源
 const Stats = ({ items }) => (
-  <dl className={`grid gap-y-5 border-y border-gray-200 py-5 ${columns(items.length)} sm:divide-x sm:divide-gray-200`}>
+  <dl className={`grid gap-y-5 border-y border-line py-5 ${columns(items.length)} sm:divide-x sm:divide-line`}>
     {items.map((stat) => (
       <div key={stat.label} className="sm:px-5 sm:first:pl-0">
-        <dt className="text-2xl font-semibold tabular-nums text-gray-900 sm:text-3xl">{stat.value}</dt>
-        <dd className="mt-1 text-sm leading-snug text-gray-700">{stat.label}</dd>
-        {stat.source && <dd className="mt-1.5 text-[11px] leading-snug text-gray-400">{stat.source}</dd>}
+        <dt className="text-2xl font-semibold tabular-nums text-ink sm:text-3xl">{stat.value}</dt>
+        <dd className="mt-1 text-sm leading-snug text-ink-2">{stat.label}</dd>
+        {stat.source && <dd className="mt-1.5 text-[11px] leading-snug text-ink-3">{stat.source}</dd>}
       </div>
     ))}
   </dl>
@@ -33,11 +33,11 @@ const Stats = ({ items }) => (
 
 // 成果清單：獎項、發表等，一列一項
 const List = ({ items }) => (
-  <ul className="divide-y divide-gray-200 border-y border-gray-200">
+  <ul className="divide-y divide-line border-y border-line">
     {items.map((item) => (
       <li key={item.label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-        <span className="font-semibold text-teal-800">{item.value}</span>
-        <span className="text-sm leading-relaxed text-gray-700">{item.label}</span>
+        <span className="font-semibold text-mark">{item.value}</span>
+        <span className="text-sm leading-relaxed text-ink-2">{item.label}</span>
       </li>
     ))}
   </ul>
@@ -45,12 +45,12 @@ const List = ({ items }) => (
 
 // 範圍：場域、對象、範圍等，左標籤、右內容，以細線分隔
 const Scope = ({ items }) => (
-  <dl className="divide-y divide-gray-200 border-y border-gray-200">
+  <dl className="divide-y divide-line border-y border-line">
     {items.map((item) => (
       <div key={item.label} className="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-4">
-        <dt className="pt-0.5 text-xs font-medium text-teal-700">{item.label}</dt>
+        <dt className="pt-0.5 text-xs font-medium text-mark">{item.label}</dt>
         <dd>
-          <p className="font-semibold leading-snug text-gray-900">{item.value}</p>
+          <p className="font-semibold leading-snug text-ink">{item.value}</p>
           {item.chips && <Chips items={item.chips} />}
         </dd>
       </div>
@@ -60,17 +60,17 @@ const Scope = ({ items }) => (
 
 // 調研方法：依序排成一條數字帶，每個方法的規模用大數字；沒有確切數字的方法只寫名稱
 const Methods = ({ items }) => (
-  <ol className={`grid gap-y-5 border-y border-gray-200 py-5 ${columns(items.length)} sm:divide-x sm:divide-gray-200`}>
+  <ol className={`grid gap-y-5 border-y border-line py-5 ${columns(items.length)} sm:divide-x sm:divide-line`}>
     {items.map((item) => (
       <li key={item.label} className="sm:px-5 sm:first:pl-0">
         {item.value && (
-          <p className="text-2xl font-semibold tabular-nums text-gray-900">
+          <p className="text-2xl font-semibold tabular-nums text-ink">
             {item.value}
-            {item.unit && <span className="ml-1 text-xs font-normal text-gray-500">{item.unit}</span>}
+            {item.unit && <span className="ml-1 text-xs font-normal text-ink-3">{item.unit}</span>}
           </p>
         )}
-        <p className="mt-1 text-sm font-semibold text-gray-800">{item.label}</p>
-        {item.detail && <p className="mt-1 text-xs leading-snug text-gray-500">{item.detail}</p>}
+        <p className="mt-1 text-sm font-semibold text-ink">{item.label}</p>
+        {item.detail && <p className="mt-1 text-xs leading-snug text-ink-3">{item.detail}</p>}
       </li>
     ))}
   </ol>
@@ -78,17 +78,17 @@ const Methods = ({ items }) => (
 
 // 流程：每一步寫做了什麼、用了什麼
 const Flow = ({ steps }) => (
-  <ol className="divide-y divide-gray-200 border-y border-gray-200">
+  <ol className="divide-y divide-line border-y border-line">
     {steps.map((step, i) => (
       <li key={step.title} className="grid gap-2 py-4 sm:grid-cols-[11rem_1fr] sm:gap-4">
         <div className="flex items-start gap-2.5">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-semibold tabular-nums text-white">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-semibold tabular-nums text-white dark:bg-teal-300 dark:text-teal-950">
             {i + 1}
           </span>
-          <p className="pt-0.5 font-semibold leading-snug text-gray-900">{step.title}</p>
+          <p className="pt-0.5 font-semibold leading-snug text-ink">{step.title}</p>
         </div>
         <div>
-          <p className="text-sm leading-relaxed text-gray-700">{step.detail}</p>
+          <p className="text-sm leading-relaxed text-ink-2">{step.detail}</p>
           {step.tools && <Chips items={step.tools} tone="teal" />}
         </div>
       </li>
@@ -99,33 +99,33 @@ const Flow = ({ steps }) => (
 // 控制權光譜：兩端是既有的主流模式與文獻指出的限制，下方是研究切入的缺口
 const Spectrum = ({ left, right, gap }) => (
   <div>
-    <div className="relative mx-1.5 h-1.5 rounded-full bg-gray-200">
-      <span className="absolute -left-1.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-gray-500 ring-4 ring-white" />
-      <span className="absolute -right-1.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-gray-500 ring-4 ring-white" />
+    <div className="relative mx-1.5 h-1.5 rounded-full bg-line">
+      <span className="absolute -left-1.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-ink-3 ring-4 ring-sheet" />
+      <span className="absolute -right-1.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-ink-3 ring-4 ring-sheet" />
     </div>
     <div className="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-10">
       {[left, right].map((end, i) => (
         <div key={end.title} className={i === 1 ? "sm:text-right" : ""}>
-          <p className="font-semibold text-gray-900">{end.title}</p>
-          <p className="mt-1 text-sm leading-relaxed text-gray-600">{end.detail}</p>
-          <p className="mt-1.5 text-[11px] text-gray-400">{end.cite}</p>
+          <p className="font-semibold text-ink">{end.title}</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink-2">{end.detail}</p>
+          <p className="mt-1.5 text-[11px] text-ink-3">{end.cite}</p>
         </div>
       ))}
     </div>
-    <div className="mt-6 border-l-2 border-teal-500 pl-4">
-      <p className="text-xs font-medium text-teal-700">{gap.label}</p>
-      <p className="mt-1 font-semibold text-gray-900">{gap.title}</p>
-      <p className="mt-1 text-sm leading-relaxed text-gray-600">{gap.detail}</p>
+    <div className="mt-6 border-l-2 border-teal-500 pl-4 dark:border-teal-300/60">
+      <p className="text-xs font-medium text-mark">{gap.label}</p>
+      <p className="mt-1 font-semibold text-ink">{gap.title}</p>
+      <p className="mt-1 text-sm leading-relaxed text-ink-2">{gap.detail}</p>
     </div>
   </div>
 );
 
 // 協調關係示意：人與 AI 之間的箭頭
 const RelationArrows = ({ kind, accent }) => {
-  const color = accent ? "#0d9488" : "#6b7280";
+  const color = "currentColor"; // 顏色跟著外層的文字色，晝夜各用自己的青綠與灰
   const id = `arrow-${kind}-${accent ? "a" : "g"}`;
   return (
-    <svg viewBox="0 0 80 40" className="h-10 w-20" aria-hidden>
+    <svg viewBox="0 0 80 40" className={`h-10 w-20 ${accent ? "text-teal-600 dark:text-teal-300" : "text-ink-3"}`} aria-hidden>
       <defs>
         <marker id={id} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0,0 L8,4 L0,8 z" fill={color} />
@@ -144,21 +144,21 @@ const RelationArrows = ({ kind, accent }) => {
 const Relations = ({ items }) => (
   <div className={`grid gap-3 ${columns(items.length)}`}>
     {items.map((item) => (
-      <div key={item.title} className={`rounded-xl border p-4 ${item.accent ? "border-teal-600 bg-teal-50" : "border-gray-200"}`}>
+      <div key={item.title} className={`rounded-xl border p-4 ${item.accent ? "border-teal-600 bg-mark-soft dark:border-teal-300/50" : "border-line"}`}>
         <div className="flex items-center justify-center gap-1 py-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-900 text-xs font-semibold text-white">人</span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs font-semibold text-sheet">人</span>
           <RelationArrows kind={item.kind} accent={item.accent} />
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-900 text-xs font-semibold text-white">AI</span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs font-semibold text-sheet">AI</span>
         </div>
-        <p className="mt-2 flex flex-wrap items-center gap-2 font-semibold text-gray-900">
+        <p className="mt-2 flex flex-wrap items-center gap-2 font-semibold text-ink">
           {item.title}
           {item.tag && (
-            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${item.accent ? "bg-teal-600 text-white" : "bg-gray-100 text-gray-600"}`}>
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${item.accent ? "bg-teal-600 text-white dark:bg-teal-300 dark:text-teal-950" : "bg-sheet-2 text-ink-2"}`}>
               {item.tag}
             </span>
           )}
         </p>
-        <p className="mt-1 text-sm leading-snug text-gray-600">{item.detail}</p>
+        <p className="mt-1 text-sm leading-snug text-ink-2">{item.detail}</p>
       </div>
     ))}
   </div>
@@ -169,18 +169,18 @@ const Matrix = ({ rows, cols, cells }) => (
   <div className="grid grid-cols-[4.5rem_1fr_1fr] gap-2 sm:grid-cols-[6.5rem_1fr_1fr]">
     <span />
     {cols.map((col) => (
-      <p key={col} className="pb-1 text-center text-xs font-medium text-gray-500">
+      <p key={col} className="pb-1 text-center text-xs font-medium text-ink-3">
         {col}
       </p>
     ))}
     {rows.map((row, r) => [
-      <p key={row} className="self-center text-xs font-medium leading-snug text-gray-500">
+      <p key={row} className="self-center text-xs font-medium leading-snug text-ink-3">
         {row}
       </p>,
       ...cells[r].map((cell) => (
-        <div key={cell.title} className="rounded-xl border border-gray-200 px-3 py-4 text-center">
-          <p className="font-semibold text-gray-900">{cell.title}</p>
-          <p className="mt-0.5 text-xs text-gray-500">{cell.detail}</p>
+        <div key={cell.title} className="rounded-xl border border-line px-3 py-4 text-center">
+          <p className="font-semibold text-ink">{cell.title}</p>
+          <p className="mt-0.5 text-xs text-ink-3">{cell.detail}</p>
         </div>
       )),
     ])}
@@ -192,21 +192,21 @@ const Scale = ({ items, caption }) => (
   <div>
     <div className="grid gap-[2px] overflow-hidden rounded-xl text-center" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
       {items.map((item) => (
-        <div key={item.label} className={`px-2 py-4 ${item.accent ? "bg-teal-600 text-white" : "bg-gray-100 text-gray-800"}`}>
+        <div key={item.label} className={`px-2 py-4 ${item.accent ? "bg-teal-600 text-white dark:bg-teal-300 dark:text-teal-950" : "bg-sheet-2 text-ink"}`}>
           <p className="text-sm font-semibold">{item.label}</p>
-          <p className={`mt-1 text-xs leading-snug ${item.accent ? "text-teal-50" : "text-gray-600"}`}>{item.rule}</p>
+          <p className={`mt-1 text-xs leading-snug ${item.accent ? "text-teal-50 dark:text-teal-900" : "text-ink-2"}`}>{item.rule}</p>
         </div>
       ))}
     </div>
-    {caption && <p className="mt-2 text-xs leading-relaxed text-gray-500">{caption}</p>}
+    {caption && <p className="mt-2 text-xs leading-relaxed text-ink-3">{caption}</p>}
   </div>
 );
 
 const Table = ({ head, rows, caption }) => (
-  <div className="overflow-x-auto border-y border-gray-200">
+  <div className="overflow-x-auto border-y border-line">
     <table className="w-full text-left text-sm">
-      <thead className="border-b border-gray-200">
-        <tr className="text-xs text-gray-500">
+      <thead className="border-b border-line">
+        <tr className="text-xs text-ink-3">
           {head.map((cell) => (
             <th key={cell} className="py-2.5 pr-4 font-medium">
               {cell}
@@ -214,11 +214,11 @@ const Table = ({ head, rows, caption }) => (
           ))}
         </tr>
       </thead>
-      <tbody className="divide-y divide-gray-100">
+      <tbody className="divide-y divide-line">
         {rows.map((row) => (
           <tr key={row[0]} className="align-top">
             {row.map((cell, j) => (
-              <td key={j} className={`py-3 pr-4 leading-relaxed ${j === 0 ? "font-medium text-gray-900" : "text-gray-600"}`}>
+              <td key={j} className={`py-3 pr-4 leading-relaxed ${j === 0 ? "font-medium text-ink" : "text-ink-2"}`}>
                 {cell}
               </td>
             ))}
@@ -226,16 +226,16 @@ const Table = ({ head, rows, caption }) => (
         ))}
       </tbody>
     </table>
-    {caption && <p className="border-t border-gray-200 py-3 text-xs leading-relaxed text-gray-600">{caption}</p>}
+    {caption && <p className="border-t border-line py-3 text-xs leading-relaxed text-ink-2">{caption}</p>}
   </div>
 );
 
 const Cards = ({ items }) => (
   <div className={`grid gap-5 ${items.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
     {items.map((item) => (
-      <div key={item.title} className={`border-t-2 pt-3 ${item.accent ? "border-teal-600" : "border-gray-200"}`}>
-        <p className="font-semibold text-gray-900">{item.title}</p>
-        <p className="mt-1 text-sm leading-snug text-gray-600">{item.detail}</p>
+      <div key={item.title} className={`border-t-2 pt-3 ${item.accent ? "border-teal-600 dark:border-teal-300" : "border-line"}`}>
+        <p className="font-semibold text-ink">{item.title}</p>
+        <p className="mt-1 text-sm leading-snug text-ink-2">{item.detail}</p>
       </div>
     ))}
   </div>
@@ -243,10 +243,10 @@ const Cards = ({ items }) => (
 
 const Tags = ({ title, items }) => (
   <div>
-    {title && <p className="mb-2 text-sm font-semibold text-gray-800">{title}</p>}
+    {title && <p className="mb-2 text-sm font-semibold text-ink">{title}</p>}
     <ul className="flex flex-wrap gap-2">
       {items.map((item) => (
-        <li key={item} className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-sm text-teal-900">
+        <li key={item} className="rounded-full border border-teal-200 bg-mark-soft px-3 py-1 text-sm text-teal-900 dark:border-teal-300/30 dark:text-teal-100">
           {item}
         </li>
       ))}
@@ -256,10 +256,10 @@ const Tags = ({ title, items }) => (
 
 const Figure = ({ src, alt, caption }) => (
   <figure>
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
+    <div className="overflow-hidden rounded-xl border border-line bg-sheet-2">
       <Image src={src} alt={alt} sizes="(min-width: 1024px) 860px, 100vw" className="h-auto w-full" />
     </div>
-    {caption && <figcaption className="mt-2 text-xs leading-relaxed text-gray-500">{caption}</figcaption>}
+    {caption && <figcaption className="mt-2 text-xs leading-relaxed text-ink-3">{caption}</figcaption>}
   </figure>
 );
 

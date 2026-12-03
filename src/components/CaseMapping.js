@@ -24,7 +24,7 @@ export default function CaseMapping({ leftTitle, rightTitle, left, right }) {
           onFocus={() => setFocus({ side, index })}
           onClick={() => setFocus({ side, index })}
           className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm leading-snug transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 ${
-            lit ? (side === "left" ? "border-gray-400 bg-gray-50" : "border-teal-600 bg-teal-50") : "border-gray-200"
+            lit ? (side === "left" ? "border-ink-3/50 bg-sheet-2" : "border-teal-600 bg-mark-soft dark:border-teal-300/60") : "border-line"
           } ${on ? "opacity-100" : "opacity-30"}`}
         >
           {children}
@@ -37,7 +37,7 @@ export default function CaseMapping({ leftTitle, rightTitle, left, right }) {
     <div onMouseLeave={() => setFocus(null)}>
       <div className="grid gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
         <div>
-          <p className="mb-2 text-xs font-medium text-gray-500">{leftTitle}</p>
+          <p className="mb-2 text-xs font-medium text-ink-3">{leftTitle}</p>
           <ol className="space-y-2">
             {left.map((text, i) =>
               renderItem(
@@ -45,18 +45,18 @@ export default function CaseMapping({ leftTitle, rightTitle, left, right }) {
                 i,
                 text,
                 <>
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gray-100 text-[11px] font-semibold tabular-nums text-gray-600">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sheet-2 text-[11px] font-semibold tabular-nums text-ink-2">
                     {i + 1}
                   </span>
-                  <span className="text-gray-700">{text}</span>
+                  <span className="text-ink-2">{text}</span>
                 </>
               )
             )}
           </ol>
         </div>
-        <ArrowRight aria-hidden className="hidden h-5 w-5 self-center text-teal-500 sm:block" />
+        <ArrowRight aria-hidden className="hidden h-5 w-5 self-center text-teal-500 sm:block dark:text-teal-300" />
         <div>
-          <p className="mb-2 text-xs font-medium text-teal-700">{rightTitle}</p>
+          <p className="mb-2 text-xs font-medium text-mark">{rightTitle}</p>
           <ol className="space-y-2">
             {right.map((item, i) =>
               renderItem(
@@ -64,10 +64,10 @@ export default function CaseMapping({ leftTitle, rightTitle, left, right }) {
                 i,
                 item.title,
                 <>
-                  <span className="flex-1 text-gray-900">{item.title}</span>
+                  <span className="flex-1 text-ink">{item.title}</span>
                   <span className="flex shrink-0 gap-1" aria-label={`對應${leftTitle} ${item.links.map((n) => n + 1).join("、")}`}>
                     {item.links.map((n) => (
-                      <span key={n} className="rounded-full bg-gray-100 px-1.5 text-[11px] tabular-nums text-gray-600">
+                      <span key={n} className="rounded-full bg-sheet-2 px-1.5 text-[11px] tabular-nums text-ink-2">
                         {n + 1}
                       </span>
                     ))}
@@ -78,7 +78,7 @@ export default function CaseMapping({ leftTitle, rightTitle, left, right }) {
           </ol>
         </div>
       </div>
-      <p className="mt-2 text-xs text-gray-400">滑過或點選一項，看它對應到哪一邊；右側的數字是對應的{leftTitle}編號。</p>
+      <p className="mt-2 text-xs text-ink-3">滑過或點選一項，看它對應到哪一邊；右側的數字是對應的{leftTitle}編號。</p>
     </div>
   );
 }

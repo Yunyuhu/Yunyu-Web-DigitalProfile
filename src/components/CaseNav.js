@@ -56,7 +56,7 @@ export default function CaseNav({ sections }) {
   return (
     <nav
       aria-label="本頁內容"
-      className="relative z-20 -mx-4 mt-6 border-b border-gray-100 bg-white/95 backdrop-blur sm:-mx-6 lg:sticky lg:-top-12"
+      className="relative z-20 -mx-4 mt-6 border-b border-line bg-sheet/95 backdrop-blur sm:-mx-6 lg:sticky lg:-top-12"
     >
       <div className="flex items-center gap-3 px-4 sm:px-6">
         <ol ref={listRef} className="relative flex flex-1 gap-1 overflow-x-auto py-2 text-xs [scrollbar-width:none]">
@@ -67,10 +67,10 @@ export default function CaseNav({ sections }) {
                 aria-current={i === active ? "location" : undefined}
                 className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 transition-colors ${
                   i === active
-                    ? "bg-teal-50 font-semibold text-teal-800"
+                    ? "bg-mark-soft font-semibold text-mark"
                     : i < active
-                      ? "text-gray-700 hover:text-teal-800"
-                      : "text-gray-400 hover:text-teal-800"
+                      ? "text-ink-2 hover:text-mark"
+                      : "text-ink-3 hover:text-mark"
                 }`}
               >
                 <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
@@ -82,7 +82,7 @@ export default function CaseNav({ sections }) {
       </div>
       <span
         aria-hidden
-        className="absolute -bottom-px left-0 h-0.5 bg-teal-500 transition-[width] duration-150"
+        className="absolute -bottom-px left-0 h-0.5 bg-teal-600 transition-[width] duration-150 dark:bg-teal-300"
         style={{ width: `${progress * 100}%` }}
       />
     </nav>

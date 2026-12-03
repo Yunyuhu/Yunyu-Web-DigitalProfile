@@ -56,18 +56,18 @@ const PagerCard = ({ project, direction }) => {
     <Link
       href={`/projects/${project.slug}`}
       data-track-source="prev_next"
-      className={`group flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 transition-all hover:border-teal-300 hover:shadow-md ${next ? "sm:flex-row-reverse sm:text-right" : ""}`}
+      className={`group flex items-center gap-3 rounded-xl border border-line bg-sheet p-3 transition-[border-color,box-shadow] hover:border-teal-300/70 hover:shadow-md dark:hover:border-teal-300/40 ${next ? "sm:flex-row-reverse sm:text-right" : ""}`}
     >
-      <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-gray-100">
-        <Image src={project.image} alt="" fill sizes="80px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+      <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg bg-sheet-2">
+        <Image src={project.image} alt="" fill sizes="80px" className="object-cover" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className={`flex items-center gap-1 text-xs text-gray-500 ${next ? "sm:justify-end" : ""}`}>
+        <p className={`flex items-center gap-1 text-xs text-ink-3 ${next ? "sm:justify-end" : ""}`}>
           {next ? null : <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />}
           {next ? "下一個專案" : "上一個專案"}
           {next ? <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" /> : null}
         </p>
-        <p className="mt-0.5 truncate text-sm font-semibold text-gray-800">{project.title}</p>
+        <p className="mt-0.5 truncate text-sm font-semibold text-ink">{project.title}</p>
       </div>
     </Link>
   );
@@ -94,24 +94,24 @@ export default async function ProjectDetail({ params }) {
   const related = relatedProjects(project, [project.slug, prev.slug, next.slug]);
 
   return (
-    <div className="w-full h-full bg-white flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
+    <div className="w-full h-full bg-sheet text-ink flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
       <div className="flex flex-col w-full max-w-4xl">
         <ProjectKeyNav prevHref={`/projects/${prev.slug}`} nextHref={`/projects/${next.slug}`} />
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1 w-fit text-sm text-gray-500 hover:text-gray-800 transition-colors"
+            className="inline-flex items-center gap-1 w-fit text-sm text-ink-3 hover:text-ink transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             返回專案列表
           </Link>
-          <nav aria-label="切換專案" data-track-source="prev_next" className="flex items-center gap-1 text-xs text-gray-500">
-            <span className="hidden lg:inline mr-2 text-[11px] text-gray-400">可用 ← → 切換</span>
+          <nav aria-label="切換專案" data-track-source="prev_next" className="flex items-center gap-1 text-xs text-ink-3">
+            <span className="hidden lg:inline mr-2 text-[11px] text-ink-3">可用 ← → 切換</span>
             <Link
               href={`/projects/${prev.slug}`}
               aria-label={`上一個專案：${prev.title}`}
               title={prev.title}
-              className="rounded-full border border-gray-200 p-1.5 transition-colors hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
+              className="rounded-full border border-line p-1.5 transition-colors hover:border-teal-300 hover:bg-mark-soft hover:text-mark dark:hover:border-teal-300/40"
             >
               <ChevronLeft className="w-4 h-4" />
             </Link>
@@ -122,28 +122,28 @@ export default async function ProjectDetail({ params }) {
               href={`/projects/${next.slug}`}
               aria-label={`下一個專案：${next.title}`}
               title={next.title}
-              className="rounded-full border border-gray-200 p-1.5 transition-colors hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800"
+              className="rounded-full border border-line p-1.5 transition-colors hover:border-teal-300 hover:bg-mark-soft hover:text-mark dark:hover:border-teal-300/40"
             >
               <ChevronRight className="w-4 h-4" />
             </Link>
           </nav>
         </div>
 
-        <p className="text-xs text-gray-500 mt-6">
+        <p className="text-xs text-ink-3 mt-6">
           {project.year} · {project.context}
           {project.featured && (
-            <span className="ml-2 px-2 py-0.5 text-[11px] font-medium rounded-full bg-green-50 text-green-800">
+            <span className="ml-2 px-2 py-0.5 text-[11px] font-medium rounded-full bg-mark-soft text-mark">
               精選專案
             </span>
           )}
         </p>
-        <h1 className="text-2xl font-bold mt-1">{project.title}</h1>
+        <h1 className="text-2xl font-semibold text-ink mt-1">{project.title}</h1>
         {project.subtitle && (
-          <p className="text-sm text-gray-500 italic mt-1">{project.subtitle}</p>
+          <p className="text-sm text-ink-3 mt-1">{project.subtitle}</p>
         )}
-        <p className="text-base text-gray-800 mt-3 leading-relaxed">{project.tagline}</p>
+        <p className="text-base text-ink mt-3 leading-relaxed">{project.tagline}</p>
 
-        <FadeIn className="relative w-full aspect-video rounded-2xl overflow-hidden border bg-gray-100 mt-6" delay={0.05}>
+        <FadeIn className="relative w-full aspect-video rounded-2xl overflow-hidden border border-line bg-sheet-2 mt-6" delay={0.05}>
           <Image
             src={project.image}
             alt={project.title}
@@ -168,7 +168,7 @@ export default async function ProjectDetail({ params }) {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 text-sm rounded-full border border-green-700 text-green-800 hover:bg-green-700 hover:text-white hover:-translate-y-0.5 transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2 text-sm rounded-full border border-teal-700 text-teal-800 transition-colors hover:bg-teal-700 hover:text-white dark:border-teal-300/60 dark:text-teal-200 dark:hover:bg-teal-300 dark:hover:text-teal-950"
                   >
                     <Icon className="w-4 h-4" />
                     {link.label ?? label}
@@ -181,7 +181,7 @@ export default async function ProjectDetail({ params }) {
 
         {/* 看完直接接下一個，不用回列表 */}
         <FadeIn className="mt-12">
-          <nav aria-label="上一個與下一個專案" className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-gray-200 pt-8">
+          <nav aria-label="上一個與下一個專案" className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-line pt-8">
             <PagerCard project={prev} direction="prev" />
             <PagerCard project={next} direction="next" />
           </nav>
@@ -191,7 +191,7 @@ export default async function ProjectDetail({ params }) {
           <section>
             <div className="flex items-baseline justify-between gap-3 mb-3">
               <h2 className="font-semibold">其他專案</h2>
-              <Link href="/projects" className="group inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:text-teal-900">
+              <Link href="/projects" className="group inline-flex items-center gap-1 text-xs font-medium text-mark hover:text-teal-900 dark:hover:text-teal-200">
                 看全部 {projects.length} 個專案
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
@@ -201,15 +201,15 @@ export default async function ProjectDetail({ params }) {
                 <Link
                   key={p.slug}
                   href={`/projects/${p.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  className="group flex flex-col overflow-hidden rounded-xl border border-line bg-sheet transition-[border-color,box-shadow] duration-300 hover:border-teal-300/70 hover:shadow-md dark:hover:border-teal-300/40"
                 >
-                  <div className="relative aspect-video w-full overflow-hidden bg-gray-100">
-                    <Image src={p.image} alt={p.title} fill sizes="(min-width: 640px) 280px, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+                  <div className="relative aspect-video w-full overflow-hidden bg-sheet-2">
+                    <Image src={p.image} alt={p.title} fill sizes="(min-width: 640px) 280px, 100vw" className="object-cover" />
                   </div>
                   <div className="flex flex-1 flex-col p-3">
-                    <p className="text-[11px] text-gray-500">{p.year} · {p.context}</p>
-                    <p className="mt-0.5 text-sm font-semibold text-gray-800">{p.title}</p>
-                    <p className="mt-1 text-xs leading-snug text-gray-600 line-clamp-2">{p.tagline}</p>
+                    <p className="text-[11px] text-ink-3">{p.year} · {p.context}</p>
+                    <p className="mt-0.5 text-sm font-semibold text-ink">{p.title}</p>
+                    <p className="mt-1 text-xs leading-snug text-ink-2 line-clamp-2">{p.tagline}</p>
                   </div>
                 </Link>
               ))}
