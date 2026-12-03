@@ -11,8 +11,18 @@ const OPTIONS = [
   { href: "/resume?lang=both", label: "中英合併" },
 ];
 
+// 按鈕外觀：outline 是關於我頁標題旁的細框版，primary 是首頁的實心主按鈕
+const LOOKS = {
+  outline:
+    "border border-teal-700 text-teal-800 hover:bg-teal-700 hover:text-white dark:border-teal-300/60 dark:text-teal-200 dark:hover:bg-teal-300 dark:hover:text-teal-950",
+  primary: "bg-teal-700 text-white hover:bg-teal-800 dark:bg-teal-300 dark:text-teal-950 dark:hover:bg-teal-200",
+};
+
+// 選單對齊按鈕的哪一側
+const ALIGN = { right: "right-0", left: "left-0", center: "left-1/2 -translate-x-1/2" };
+
 // 「下載履歷」按鈕：點開選中文、英文或中英合併版，前往 /resume 頁下載 PDF／PNG；點外面或按 Esc 收起
-export default function ResumeButton() {
+export default function ResumeButton({ look = "outline", align = "right" }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
 
@@ -37,7 +47,7 @@ export default function ResumeButton() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex items-center gap-1.5 rounded-full border border-teal-700 px-4 py-1.5 text-sm font-medium text-teal-800 transition-colors hover:bg-teal-700 hover:text-white"
+        className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${LOOKS[look]}`}
       >
         <FileDown className="h-4 w-4" />
         下載履歷
@@ -51,7 +61,7 @@ export default function ResumeButton() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 z-20 mt-2 w-36 overflow-hidden rounded-xl border border-gray-200 bg-white py-1 shadow-lg"
+            className={`absolute ${ALIGN[align]} z-20 mt-2 w-36 overflow-hidden rounded-xl bg-sheet py-1 ring-1 ring-line shadow-[0_12px_28px_-14px_rgba(19,78,74,0.4)]`}
           >
             {OPTIONS.map((option) => (
               <Link
@@ -59,7 +69,7 @@ export default function ResumeButton() {
                 href={option.href}
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className="block px-4 py-2 text-sm text-gray-700 hover:bg-teal-50 hover:text-teal-800"
+                className="block px-4 py-2 text-left text-sm text-ink-2 transition-colors hover:bg-mark-soft hover:text-mark"
               >
                 {option.label}
               </Link>
