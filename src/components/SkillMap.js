@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { handwriting } from "@/lib/fonts";
 import { DOTS } from "@/lib/notebook";
+import { projectCovers } from "@/data/projectCovers";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -32,7 +34,7 @@ const Evidence = ({ item }) => {
 };
 
 // 技能樹：每個方向是主幹上的一站，接上它用到的技術。白天是點格紙上的筆記（手寫字、螢光筆標出工程類技術），
-// 夜間是安靜的黑底版。平常收合成預告（五個方向與幾個代表技術），按按鈕才往下展開，可再收合；每次展開送一筆 GA4 事件。
+// 夜間是安靜的黑底版。平常收合成一個問題加幾張作品小封面，按「看全部」才往下展開，可再收合；每次展開送一筆 GA4 事件。
 // 點選方向展開說明與相關專案；滑過（手機上是點）技術時，沒用到它的方向會變淡
 export default function SkillMap({ areas, groups }) {
   const [open, setOpen] = useState(false);
@@ -42,14 +44,17 @@ export default function SkillMap({ areas, groups }) {
   const engineering = new Set(groups.filter((group) => group.emphasis).flatMap((group) => group.items));
   const skillCount = new Set(groups.flatMap((group) => group.items)).size;
 
-  // 預告用的代表技術：五個方向輪流各挑一個還沒選過的工程類技術，挑滿 8 個，避免全來自同一個方向
-  const teaser = [];
-  for (let round = 0; teaser.length < 8 && round < 10; round++) {
-    areas.forEach((area) => {
-      const pick = area.skills.filter((skill) => engineering.has(skill) && !teaser.includes(skill))[0];
-      if (pick && teaser.length < 8) teaser.push(pick);
+  // 預告用的作品：用到 Python 的方向裡、有站內專案頁且有封面的作品
+  const pythonWorks = [];
+  areas
+    .filter((area) => area.skills.includes("Python"))
+    .flatMap((area) => area.evidence)
+    .forEach((item) => {
+      const slug = item.href?.startsWith("/projects/") ? item.href.slice("/projects/".length) : null;
+      if (slug && projectCovers[slug] && !pythonWorks.some((work) => work.href === item.href)) {
+        pythonWorks.push({ href: item.href, label: item.label, cover: projectCovers[slug] });
+      }
     });
-  }
 
   const toggle = () => {
     if (!open) window.gtag?.("event", "skill_tree_open");
@@ -73,21 +78,25 @@ export default function SkillMap({ areas, groups }) {
           </button>
         </div>
       ) : (
-        // 收合時的預告：五個方向的名稱、幾個代表技術，讓人一眼看到內容、想點開看細節；整區只有展開那行用青綠色
+        // 收合時的預告是一個問題：用到 Python 的作品排成一排小封面（點了直接看專案），想看全部方向再展開。
+        // 不把方向和技術先列出來，展開才有新東西可看
         <div>
-          {/* 每個方向是一個不斷開的詞，用間距分開、詞與詞之間可以換行，手機上才不會擠出畫面 */}
-          <p className={`${handwriting.className} flex flex-wrap gap-x-6 gap-y-1 text-lg leading-relaxed text-ink dark:font-sans dark:text-base dark:font-medium`}>
-            {areas.map((area) => (
-              <span key={area.id} className="whitespace-nowrap">
-                {area.title}
-              </span>
-            ))}
-          </p>
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            {teaser.map((skill) => (
-              <span key={skill} className="rounded bg-sheet px-2 py-0.5 text-[13px] text-ink-2 ring-1 ring-line dark:bg-transparent dark:ring-white/15">
-                {skill}
-              </span>
+          <p className={`${handwriting.className} text-lg text-ink dark:font-sans dark:text-base dark:font-medium`}>想知道我用 Python 做了哪些事？</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {pythonWorks.map((work, i) => (
+              <Link
+                key={work.href}
+                href={work.href}
+                target="_blank"
+                rel="noopener"
+                data-track-source="skill_tree"
+                className={`group block w-28 ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0`}
+              >
+                <span className="relative block h-[4.5rem] overflow-hidden rounded-md bg-sheet-2 ring-1 ring-line shadow-[0_6px_14px_-8px_rgba(19,78,74,0.35)]">
+                  <Image src={work.cover} alt="" fill sizes="112px" className="object-cover" />
+                </span>
+                <span className="mt-1.5 block truncate text-xs text-ink-2 group-hover:text-mark">{work.label}</span>
+              </Link>
             ))}
           </div>
           <button
@@ -95,9 +104,9 @@ export default function SkillMap({ areas, groups }) {
             onClick={toggle}
             aria-expanded={open}
             aria-controls="skill-tree-body"
-            className="group mt-4 inline-flex items-center gap-1 rounded-md py-1 text-sm font-medium text-mark transition-colors hover:text-teal-900 dark:hover:text-teal-200"
+            className="group mt-5 inline-flex items-center gap-1 rounded-md py-1 text-sm font-medium text-mark transition-colors hover:text-teal-900 dark:hover:text-teal-200"
           >
-            展開 {areas.length} 個方向・{skillCount} 項技術
+            看全部 {areas.length} 個方向・{skillCount} 項技術
             <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
           </button>
         </div>
