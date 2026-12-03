@@ -7,7 +7,7 @@ import { Mail } from "lucide-react";
 import HeartImg from "@/../public/heart.png";
 import TrueFocus from "@/components/TextAnimations/TrueFocus";
 import ResumeButton from "@/components/ResumeButton";
-import { handwriting } from "@/lib/fonts";
+import { display, handwriting } from "@/lib/fonts";
 import { DOTS } from "@/lib/notebook";
 import useSiteStats from "@/lib/useSiteStats";
 
@@ -38,7 +38,7 @@ export default function Home() {
   return (
     <div className={`flex w-full min-h-[70vh] items-center justify-center rounded-2xl bg-sheet px-6 py-16 lg:h-full ${DOTS}`}>
       <div className="flex flex-col items-center text-center">
-        <h1 className="text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
+        <h1 className={`${display.className} text-[2.5rem] leading-tight tracking-tight text-ink sm:text-7xl`}>
           <TrueFocus sentence="Build with Intent" blurAmount={5} animationDuration={0.8} pauseBetweenAnimations={1.4} />
         </h1>
         <p className={`${handwriting.className} mt-6 text-2xl text-mark`}>把需求，做成能運作的系統</p>
