@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Mail, Linkedin, Github, Menu, X } from "lucide-react";
 import AvatarImg from "@/../public/Avatar.jpg";
 import SidebarNav from "@/components/SidebarNav";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemeOrbit } from "@/components/ThemeToggle";
 import { EASTER_EGG_EVENT } from "@/components/EasterEgg";
 import useSiteStats from "@/lib/useSiteStats";
 import { handwriting } from "@/lib/fonts";
@@ -65,9 +65,11 @@ export default function Sidebar() {
     justify-start items-center flex-col p-5 sm:p-6 lg:p-8 lg:pt-[clamp(32px,9vh,80px)]">
 
       <div className="relative flex flex-col items-center w-full lg:w-auto">
+        {/* 頭貼與晝夜切換：太陽／月亮貼在頭貼的圓周上 */}
+        <div className="relative shrink-0">
         <Link
           href="/"
-          className="relative shrink-0"
+          className="relative block"
           onClick={countAvatarClick}
           onMouseEnter={nextFact}
           onMouseLeave={() => setShowFact(false)}
@@ -86,14 +88,18 @@ export default function Sidebar() {
               </motion.span>
             )}
           </AnimatePresence>
-          <div className="w-[100px] h-[100px] short:w-[72px] short:h-[72px] rounded-full overflow-hidden ring-1 ring-line cursor-pointer">
+          <div className="relative w-[100px] h-[100px] short:w-[72px] short:h-[72px] rounded-full overflow-hidden ring-1 ring-line cursor-pointer">
             <Image
               src={AvatarImg}
               alt="Avatar"
               className="w-full h-full object-cover"
             />
+            {/* 夜色：切到夜間時頭貼慢慢蓋上一層深藍，像天黑了 */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0b1d2e] opacity-0 mix-blend-multiply transition-opacity duration-1000 dark:opacity-45" />
           </div>
         </Link>
+        <ThemeOrbit />
+        </div>
         <div className="flex flex-col items-center">
           <h1 className="mt-3 font-semibold">胡芸毓 Yunyu Hu</h1>
           <p className="max-w-[380px] text-center text-xs leading-relaxed text-ink-2 mt-2 short:line-clamp-3">
@@ -110,8 +116,6 @@ export default function Sidebar() {
         >
           {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
-        {/* 晝夜切換：和手機的選單鈕左右對稱 */}
-        <ThemeToggle className="absolute left-0 top-0" />
       </div>
 
       {/* 社群連結與累計訪客（訪客數抓到才顯示） */}
