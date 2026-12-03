@@ -31,8 +31,8 @@ const Evidence = ({ item }) => {
   return <span className="text-ink-3">{item.label}</span>;
 };
 
-// 技能樹：每個方向是主幹上的一站，接上它用到的技術。白天是點格紙上的筆記（手寫標題、螢光筆標出工程類技術），
-// 夜間是安靜的黑底版。平常收合成一行，按「展開技能樹」才往下展開，可再收合；每次展開送一筆 GA4 事件。
+// 技能樹：每個方向是主幹上的一站，接上它用到的技術。白天是點格紙上的筆記（手寫字、螢光筆標出工程類技術），
+// 夜間是安靜的黑底版。平常收合成預告（五個方向與幾個代表技術），按按鈕才往下展開，可再收合；每次展開送一筆 GA4 事件。
 // 點選方向展開說明與相關專案；滑過（手機上是點）技術時，沒用到它的方向會變淡
 export default function SkillMap({ areas, groups }) {
   const [open, setOpen] = useState(false);
@@ -42,6 +42,15 @@ export default function SkillMap({ areas, groups }) {
   const engineering = new Set(groups.filter((group) => group.emphasis).flatMap((group) => group.items));
   const skillCount = new Set(groups.flatMap((group) => group.items)).size;
 
+  // 預告用的代表技術：五個方向輪流各挑一個還沒選過的工程類技術，挑滿 8 個，避免全來自同一個方向
+  const teaser = [];
+  for (let round = 0; teaser.length < 8 && round < 10; round++) {
+    areas.forEach((area) => {
+      const pick = area.skills.filter((skill) => engineering.has(skill) && !teaser.includes(skill))[0];
+      if (pick && teaser.length < 8) teaser.push(pick);
+    });
+  }
+
   const toggle = () => {
     if (!open) window.gtag?.("event", "skill_tree_open");
     setOpen(!open);
@@ -49,22 +58,53 @@ export default function SkillMap({ areas, groups }) {
 
   return (
     <div className={`rounded-2xl bg-teal-50/70 p-5 ring-1 ring-line sm:p-7 ${DOTS} dark:bg-[#0f1718] dark:[background-image:none]`}>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-        <h3 className={`${handwriting.className} text-2xl text-teal-800 dark:font-sans dark:text-base dark:font-medium dark:text-ink`}>技能樹</h3>
-        <span className="text-sm text-ink-3">
-          {areas.length} 個方向・{skillCount} 項技術
-        </span>
-        <button
-          type="button"
-          onClick={toggle}
-          aria-expanded={open}
-          aria-controls="skill-tree-body"
-          className="ml-auto inline-flex items-center gap-1 rounded-lg px-3 py-1 text-sm text-mark ring-1 ring-line transition-colors hover:bg-sheet dark:hover:bg-white/5"
-        >
-          {open ? "收合" : "展開技能樹"}
-          <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
-        </button>
-      </div>
+      {open ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <span className="text-sm text-ink-3">
+            {areas.length} 個方向・{skillCount} 項技術
+          </span>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-expanded={open}
+            aria-controls="skill-tree-body"
+            className="ml-auto inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm text-mark ring-1 ring-line transition-colors hover:bg-sheet dark:hover:bg-white/5"
+          >
+            收合
+            <ChevronDown className="h-4 w-4 rotate-180" />
+          </button>
+        </div>
+      ) : (
+        // 收合時的預告：五個方向的名稱、幾個代表技術，讓人一眼看到內容、想點開看細節
+        <div>
+          {/* 每個方向是一個不斷開的詞，用間距分開、詞與詞之間可以換行，手機上才不會擠出畫面 */}
+          <p className={`${handwriting.className} flex flex-wrap gap-x-6 gap-y-1 text-xl leading-relaxed text-teal-800 dark:font-sans dark:text-base dark:font-medium dark:text-ink`}>
+            {areas.map((area) => (
+              <span key={area.id} className="whitespace-nowrap">
+                {area.title}
+              </span>
+            ))}
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            {teaser.map((skill) => (
+              <span key={skill} className="rounded bg-teal-100/80 px-2 py-0.5 text-[13px] text-teal-900 dark:bg-teal-400/15 dark:text-teal-100">
+                {skill}
+              </span>
+            ))}
+            <span className="ml-1 text-xs text-ink-3">…共 {skillCount} 項技術</span>
+          </div>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-expanded={open}
+            aria-controls="skill-tree-body"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-teal-700 px-4 py-1.5 text-sm font-medium text-teal-800 transition-colors hover:bg-teal-700 hover:text-white dark:border-teal-300/60 dark:text-teal-200 dark:hover:bg-teal-300 dark:hover:text-teal-950"
+          >
+            展開看每個方向的技術與作品
+            <ChevronDown className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       <AnimatePresence initial={false}>
         {open && (
