@@ -10,7 +10,7 @@ const handwriting = LXGW_WenKai_TC({ weight: "400", subsets: ["latin"], preload:
 
 const INTERVAL = 6000; // 每張停留的毫秒數；卡片是文字，給足閱讀時間
 const PEEK = 36; // 下一張從右邊露出的寬度（px），要和卡片區右側留的 mr-9 一致
-const ROW = 40; // 桌機目錄每一站的高度（px），串連線的長度依此計算
+const ROW = 40; // 寬螢幕目錄每一站的高度（px），串連線的長度依此計算
 const SNAP = 0.45; // 換張時串連線先補到目前這站的秒數，剩下的時間再慢慢長向下一站
 const EASE_OUT = [0.22, 1, 0.36, 1];
 
@@ -54,7 +54,7 @@ const CardBody = ({ item, number, count }) => (
 const TAPE_EDGE = "polygon(0 12%, 5% 0, 95% 6%, 100% 0, 97% 50%, 100% 100%, 5% 92%, 0 100%, 3% 50%)";
 
 // 自我介紹的文字卡片輪播：左邊是串連目錄，六站依序串成一條線，線會隨停留時間長向下一站；
-// 右邊是卡片，下一張從右邊露出紙邊、點了就翻過去（手機上目錄改成卡片上方一排編號圓點）。
+// 右邊是卡片，下一張從右邊露出紙邊、點了就翻過去（視窗不到 1280px 時，包含手機和小筆電，目錄改成卡片上方一排編號圓點，卡片才不會被擠窄）。
 // 滑鼠移入或鍵盤聚焦時暫停；系統設定「減少動態效果」時不自動播放，也不做滑動動畫
 export default function IntroCards({ items }) {
   const count = items.length;
@@ -118,11 +118,11 @@ export default function IntroCards({ items }) {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
       // 淡青底加細點格，像子彈筆記的紙，讓白色卡片從頁面上浮出來
-      className="grid gap-5 rounded-2xl bg-teal-50/70 p-4 ring-1 ring-teal-900/5 [background-image:radial-gradient(rgba(19,78,74,0.09)_1px,transparent_1px)] [background-size:18px_18px] sm:p-6 lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:gap-8 lg:p-8"
+      className="grid gap-5 rounded-2xl bg-teal-50/70 p-4 ring-1 ring-teal-900/5 [background-image:radial-gradient(rgba(19,78,74,0.09)_1px,transparent_1px)] [background-size:18px_18px] sm:p-6 xl:grid-cols-[12.5rem_minmax(0,1fr)] xl:gap-8 xl:p-8"
     >
       <div className="min-w-0">
-        {/* 桌機：直排串連目錄。底下一條淡線是整條路，深色線是走過的部分 */}
-        <nav aria-label="自我介紹目錄" className="hidden lg:block">
+        {/* 寬螢幕（1280px 以上）：直排串連目錄。底下一條淡線是整條路，深色線是走過的部分 */}
+        <nav aria-label="自我介紹目錄" className="hidden xl:block">
           <ol className="relative">
             <span
               aria-hidden="true"
@@ -180,8 +180,8 @@ export default function IntroCards({ items }) {
           </ol>
         </nav>
 
-        {/* 手機：卡片上方一排編號圓點，用線串起來；標題就看卡片本身 */}
-        <nav aria-label="自我介紹目錄" className="lg:hidden">
+        {/* 較窄的視窗（手機、小筆電）：卡片上方一排編號圓點，用線串起來；標題就看卡片本身 */}
+        <nav aria-label="自我介紹目錄" className="xl:hidden">
           <ol className="flex items-center">
             {items.map((item, i) => {
               const state = i < index ? "done" : i === index ? "current" : "todo";
