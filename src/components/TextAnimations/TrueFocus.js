@@ -1,46 +1,53 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+"use client";
 
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+
+// 對焦字：一次只有一個字清楚，其他字模糊，四角的對焦框在字之間移動。
+// 對焦框是青綠墨水色的細角，不發光；系統開啟「減少動態效果」時不輪播、也不模糊，整句直接清楚顯示
 const TrueFocus = ({
   sentence = "True Focus",
   manualMode = false,
   blurAmount = 5,
-  borderColor = "green",
-  glowColor = "rgba(0, 255, 0, 0.6)",
   animationDuration = 0.5,
   pauseBetweenAnimations = 1,
+  className = "",
 }) => {
   const words = sentence.split(" ");
+  const reduceMotion = useReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [lastActiveIndex, setLastActiveIndex] = useState(null);
   const containerRef = useRef(null);
   const wordRefs = useRef([]);
-  const [focusRect, setFocusRect] = useState({ x: 0, y: 0, width: 0, height: 0 });
+  const [focusRect, setFocusRect] = useState(null);
 
   useEffect(() => {
-    if (!manualMode) {
-      const interval = setInterval(() => {
-        setCurrentIndex((prev) => (prev + 1) % words.length);
-      }, (animationDuration + pauseBetweenAnimations) * 1000);
+    if (manualMode || reduceMotion) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % words.length);
+    }, (animationDuration + pauseBetweenAnimations) * 1000);
+    return () => clearInterval(interval);
+  }, [manualMode, reduceMotion, animationDuration, pauseBetweenAnimations, words.length]);
 
-      return () => clearInterval(interval);
-    }
-  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length]);
-
-  useEffect(() => {
-    if (currentIndex === null || currentIndex === -1) return;
-    if (!wordRefs.current[currentIndex] || !containerRef.current) return;
-
-    const parentRect = containerRef.current.getBoundingClientRect();
-    const activeRect = wordRefs.current[currentIndex].getBoundingClientRect();
-
-    setFocusRect({
-      x: activeRect.left - parentRect.left,
-      y: activeRect.top - parentRect.top,
-      width: activeRect.width,
-      height: activeRect.height,
-    });
-  }, [currentIndex, words.length]);
+  // 對焦框的位置與大小跟著目前的字；視窗縮放、字型載入後換行時也重新量
+  useLayoutEffect(() => {
+    const measure = () => {
+      const word = wordRefs.current[currentIndex];
+      if (!word || !containerRef.current) return;
+      const parentRect = containerRef.current.getBoundingClientRect();
+      const activeRect = word.getBoundingClientRect();
+      setFocusRect({
+        x: activeRect.left - parentRect.left,
+        y: activeRect.top - parentRect.top,
+        width: activeRect.width,
+        height: activeRect.height,
+      });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, [currentIndex]);
 
   const handleMouseEnter = (index) => {
     if (manualMode) {
@@ -50,90 +57,45 @@ const TrueFocus = ({
   };
 
   const handleMouseLeave = () => {
-    if (manualMode) {
-      setCurrentIndex(lastActiveIndex);
-    }
+    if (manualMode) setCurrentIndex(lastActiveIndex);
   };
 
-  return (
-    <div
-      className="relative flex gap-4 justify-center items-center flex-wrap"
-      ref={containerRef}
-    >
-      {words.map((word, index) => {
-        const isActive = index === currentIndex;
-        return (
-          <span
-            key={index}
-            ref={(el) => (wordRefs.current[index] = el)}
-            className="relative text-[3rem] font-black cursor-pointer"
-            style={{
-              filter: manualMode
-                ? isActive
-                  ? `blur(0px)`
-                  : `blur(${blurAmount}px)`
-                : isActive
-                  ? `blur(0px)`
-                  : `blur(${blurAmount}px)`,
-              "--border-color": borderColor,
-              "--glow-color": glowColor,
-              transition: `filter ${animationDuration}s ease`,
-            }}
-            onMouseEnter={() => handleMouseEnter(index)}
-            onMouseLeave={handleMouseLeave}
-          >
-            {word}
-          </span>
-        );
-      })}
+  const corner = "absolute h-4 w-4 border-teal-600 dark:border-teal-300";
 
-      <motion.div
-        className="absolute top-0 left-0 pointer-events-none box-border border-0"
-        animate={{
-          x: focusRect.x,
-          y: focusRect.y,
-          width: focusRect.width,
-          height: focusRect.height,
-          opacity: currentIndex >= 0 ? 1 : 0,
-        }}
-        transition={{
-          duration: animationDuration,
-        }}
-        style={{
-          "--border-color": borderColor,
-          "--glow-color": glowColor,
-        }}
-      >
+  return (
+    // 外層用 span，才能放進標題（h1）裡；字之間補上空白，報讀軟體才會分開唸，排版上 flex 會忽略這些空白
+    <span className={`relative flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4 ${className}`} ref={containerRef}>
+      {words.map((word, index) => (
         <span
-          className="absolute w-4 h-4 border-[3px] rounded-[3px] top-[-10px] left-[-10px] border-r-0 border-b-0"
+          key={index}
+          ref={(el) => (wordRefs.current[index] = el)}
+          className="relative"
           style={{
-            borderColor: "var(--border-color)",
-            filter: "drop-shadow(0 0 4px var(--border-color))",
+            filter: reduceMotion || index === currentIndex ? "blur(0px)" : `blur(${blurAmount}px)`,
+            transition: `filter ${animationDuration}s ease`,
           }}
-        ></span>
-        <span
-          className="absolute w-4 h-4 border-[3px] rounded-[3px] top-[-10px] right-[-10px] border-l-0 border-b-0"
-          style={{
-            borderColor: "var(--border-color)",
-            filter: "drop-shadow(0 0 4px var(--border-color))",
-          }}
-        ></span>
-        <span
-          className="absolute w-4 h-4 border-[3px] rounded-[3px] bottom-[-10px] left-[-10px] border-r-0 border-t-0"
-          style={{
-            borderColor: "var(--border-color)",
-            filter: "drop-shadow(0 0 4px var(--border-color))",
-          }}
-        ></span>
-        <span
-          className="absolute w-4 h-4 border-[3px] rounded-[3px] bottom-[-10px] right-[-10px] border-l-0 border-t-0"
-          style={{
-            borderColor: "var(--border-color)",
-            filter: "drop-shadow(0 0 4px var(--border-color))",
-          }}
-        ></span>
-      </motion.div>
-    </div>
+          onMouseEnter={() => handleMouseEnter(index)}
+          onMouseLeave={handleMouseLeave}
+        >
+          {word}
+        </span>
+      )).flatMap((node, index) => (index === 0 ? [node] : [" ", node]))}
+
+      {focusRect && !reduceMotion && (
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0"
+          initial={false}
+          animate={{ x: focusRect.x, y: focusRect.y, width: focusRect.width, height: focusRect.height }}
+          transition={{ duration: animationDuration, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className={`${corner} -left-2.5 -top-1.5 rounded-tl-[3px] border-l-[2.5px] border-t-[2.5px]`} />
+          <span className={`${corner} -right-2.5 -top-1.5 rounded-tr-[3px] border-r-[2.5px] border-t-[2.5px]`} />
+          <span className={`${corner} -bottom-1.5 -left-2.5 rounded-bl-[3px] border-b-[2.5px] border-l-[2.5px]`} />
+          <span className={`${corner} -bottom-1.5 -right-2.5 rounded-br-[3px] border-b-[2.5px] border-r-[2.5px]`} />
+        </motion.span>
+      )}
+    </span>
   );
 };
 

@@ -12,7 +12,7 @@
 
 /* 研究筆記本的紙與墨：晝夜各一套。元件寫 bg-sheet、text-ink 這類名稱，切換夜間時自動換色，不必每處加 dark:
    paper 是頁面底（側欄與內容面板後面），sheet 是面板，sheet-2 是面板上的淺一階（滑過、選取）；
-   ink 是內文，ink-2 次要文字，ink-3 註記；line 是細線；mark 是青綠重點字，mark-soft 是青綠淡底 */
+   ink 是內文，ink-2 次要文字，ink-3 註記；line 是細線；mark 是青綠重點字，mark-soft 是青綠淡底；dot 是點格紙的點 */
 :root {
   --paper-high: #dee9ea;
   --paper-low: #f2f2f2;
@@ -24,6 +24,7 @@
   --line: rgb(19 78 74 / 0.1);
   --mark: #0f766e;
   --mark-soft: #e3f1f2;
+  --dot: rgb(19 78 74 / 0.09);
 }
 
 .dark {
@@ -37,6 +38,7 @@
   --line: rgb(204 251 241 / 0.1);
   --mark: #5eead4;
   --mark-soft: rgb(45 212 191 / 0.12);
+  --dot: rgb(204 251 241 / 0.07);
 }
 
 @theme inline {
