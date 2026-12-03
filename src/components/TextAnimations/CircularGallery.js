@@ -345,6 +345,8 @@ class App {
     this.camera = new Camera(this.gl)
     this.camera.fov = 45
     this.camera.position.z = 20
+    // 鏡頭稍微往下，整個場景往上移：兩側卡片因彎曲而下沉，說明文字才不會被下緣切掉
+    this.camera.position.y = -1.2
   }
   createScene() {
     this.scene = new Transform()
@@ -502,7 +504,8 @@ const CAPTION_COLOR = { light: '#115e59', dark: '#99f6e4' }
 
 // 目前是不是夜間模式，切換時跟著更新（說明文字畫在 3D 場景裡，要重建才會換色）
 function useDarkMode() {
-  const [dark, setDark] = useState(false)
+  // 第一次就讀目前的晝夜，夜間才不會先用白天的顏色建一次、再重建一次
+  const [dark, setDark] = useState(() => typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
   useEffect(() => {
     const root = document.documentElement
     const update = () => setDark(root.classList.contains('dark'))
@@ -546,9 +549,9 @@ export default function CircularGallery({
         setFallback(true)
       }
     }
-    // 字型最多等 1.5 秒，載不到就用備用字型照樣建立
+    // 字型最多等 0.8 秒，載不到就用備用字型照樣建立
     const timer = setTimeout(() => {
-      Promise.race([document.fonts.load(font), new Promise((resolve) => setTimeout(resolve, 1500))])
+      Promise.race([document.fonts.load(font), new Promise((resolve) => setTimeout(resolve, 800))])
         .catch(() => {})
         .then(build)
     }, 450)
