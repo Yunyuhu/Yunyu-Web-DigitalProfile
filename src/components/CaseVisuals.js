@@ -208,7 +208,7 @@ const Table = ({ head, rows, caption }) => (
       <thead className="border-b border-line">
         <tr className="text-xs text-ink-3">
           {head.map((cell) => (
-            <th key={cell} className="py-2.5 pr-4 font-medium">
+            <th key={cell} className="whitespace-nowrap py-2.5 pr-4 font-medium">
               {cell}
             </th>
           ))}
@@ -218,7 +218,7 @@ const Table = ({ head, rows, caption }) => (
         {rows.map((row) => (
           <tr key={row[0]} className="align-top">
             {row.map((cell, j) => (
-              <td key={j} className={`py-3 pr-4 leading-relaxed ${j === 0 ? "font-medium text-ink" : "text-ink-2"}`}>
+              <td key={j} className={`py-3 pr-4 leading-relaxed ${j === 0 ? "whitespace-nowrap font-medium text-ink" : "min-w-[10rem] text-ink-2"}`}>
                 {cell}
               </td>
             ))}
@@ -257,7 +257,7 @@ const Tags = ({ title, items }) => (
 const Figure = ({ src, alt, caption }) => (
   <figure>
     <div className="overflow-hidden rounded-xl border border-line bg-sheet-2">
-      <Image src={src} alt={alt} sizes="(min-width: 1024px) 860px, 100vw" className="h-auto w-full" />
+      <Image src={src} alt={alt} sizes="(min-width: 1024px) 860px, 100vw" className="h-auto w-full dark:brightness-[0.85]" />
     </div>
     {caption && <figcaption className="mt-2 text-xs leading-relaxed text-ink-3">{caption}</figcaption>}
   </figure>

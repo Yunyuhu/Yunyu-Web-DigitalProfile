@@ -82,7 +82,7 @@ export default function Projects() {
         </h3>
         <input
           type="text"
-          placeholder="搜尋專案名稱、技術或關鍵字（例如 U-Net、Unity、使用者研究）"
+          placeholder="搜尋專案、技術或關鍵字"
           value={searchTerm}
           onChange={(e) => {
             setSearchTerm(e.target.value);
@@ -116,7 +116,7 @@ export default function Projects() {
                 className="object-cover"
               />
               {project.featured && (
-                <span className="absolute top-3 left-3 px-2 py-0.5 text-[11px] font-medium rounded-full bg-sheet/90 text-mark">
+                <span className="absolute top-3 left-3 px-2 py-0.5 text-[11px] font-medium rounded-full bg-sheet/95 text-mark ring-1 ring-line shadow-sm">
                   精選專案
                 </span>
               )}
@@ -165,7 +165,7 @@ export default function Projects() {
           <button
             onClick={() => handlePageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="px-3 py-1 text-sm rounded border border-line bg-sheet-2 text-ink-2 transition-colors hover:bg-mark-soft hover:text-mark disabled:opacity-40 disabled:hover:bg-sheet-2 disabled:hover:text-ink-2"
+            className="px-3 py-1.5 text-sm rounded border border-line bg-sheet-2 text-ink-2 transition-colors hover:bg-mark-soft hover:text-mark disabled:opacity-40 disabled:hover:bg-sheet-2 disabled:hover:text-ink-2"
           >
             上一頁
           </button>
@@ -173,7 +173,7 @@ export default function Projects() {
             <button
               key={i}
               onClick={() => handlePageChange(i + 1)}
-              className={`px-3 py-1 text-sm rounded border transition-colors ${currentPage === i + 1 ? "border-transparent bg-teal-700 text-white dark:bg-teal-300 dark:text-teal-950" : "border-line bg-sheet-2 text-ink-2 hover:bg-mark-soft hover:text-mark"}`}
+              className={`px-3 py-1.5 text-sm rounded border transition-colors ${currentPage === i + 1 ? "border-transparent bg-teal-700 text-white dark:bg-teal-300 dark:text-teal-950" : "border-line bg-sheet-2 text-ink-2 hover:bg-mark-soft hover:text-mark"}`}
             >
               {i + 1}
             </button>
@@ -181,7 +181,7 @@ export default function Projects() {
           <button
             onClick={() => handlePageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="px-3 py-1 text-sm rounded border border-line bg-sheet-2 text-ink-2 transition-colors hover:bg-mark-soft hover:text-mark disabled:opacity-40 disabled:hover:bg-sheet-2 disabled:hover:text-ink-2"
+            className="px-3 py-1.5 text-sm rounded border border-line bg-sheet-2 text-ink-2 transition-colors hover:bg-mark-soft hover:text-mark disabled:opacity-40 disabled:hover:bg-sheet-2 disabled:hover:text-ink-2"
           >
             下一頁
           </button>

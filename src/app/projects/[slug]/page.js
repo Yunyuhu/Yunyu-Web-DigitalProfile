@@ -100,7 +100,7 @@ export default async function ProjectDetail({ params }) {
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1 w-fit text-sm text-ink-3 hover:text-ink transition-colors"
+            className="inline-flex items-center gap-1 w-fit py-1.5 text-sm text-ink-3 hover:text-ink transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             返回專案列表
@@ -111,7 +111,7 @@ export default async function ProjectDetail({ params }) {
               href={`/projects/${prev.slug}`}
               aria-label={`上一個專案：${prev.title}`}
               title={prev.title}
-              className="rounded-full border border-line p-1.5 transition-colors hover:border-teal-300 hover:bg-mark-soft hover:text-mark dark:hover:border-teal-300/40"
+              className="rounded-full border border-line p-2 transition-colors hover:border-teal-300 hover:bg-mark-soft hover:text-mark dark:hover:border-teal-300/40"
             >
               <ChevronLeft className="w-4 h-4" />
             </Link>
@@ -122,7 +122,7 @@ export default async function ProjectDetail({ params }) {
               href={`/projects/${next.slug}`}
               aria-label={`下一個專案：${next.title}`}
               title={next.title}
-              className="rounded-full border border-line p-1.5 transition-colors hover:border-teal-300 hover:bg-mark-soft hover:text-mark dark:hover:border-teal-300/40"
+              className="rounded-full border border-line p-2 transition-colors hover:border-teal-300 hover:bg-mark-soft hover:text-mark dark:hover:border-teal-300/40"
             >
               <ChevronRight className="w-4 h-4" />
             </Link>
@@ -137,7 +137,7 @@ export default async function ProjectDetail({ params }) {
             </span>
           )}
         </p>
-        <h1 className="text-2xl font-semibold text-ink mt-1">{project.title}</h1>
+        <h1 className="text-2xl font-semibold text-ink text-balance mt-1">{project.title}</h1>
         {project.subtitle && (
           <p className="text-sm text-ink-3 mt-1">{project.subtitle}</p>
         )}
