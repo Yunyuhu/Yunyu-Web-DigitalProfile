@@ -45,7 +45,7 @@ export default function CaseBars({ title, items, max, source }) {
         })}
       </div>
       {(source || items.some((item) => item.detail)) && (
-        <p aria-live="polite" className="mt-3 border-t border-line pt-3 text-xs leading-relaxed text-ink-3">
+        <p aria-live="polite" className="mt-3 text-xs leading-relaxed text-ink-3">
           {shown?.detail ? (
             <>
               <span className="font-medium text-ink">{shown.label}</span>

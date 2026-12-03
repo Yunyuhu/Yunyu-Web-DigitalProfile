@@ -181,7 +181,7 @@ export default async function ProjectDetail({ params }) {
 
         {/* 看完直接接下一個，不用回列表 */}
         <FadeIn className="mt-12">
-          <nav aria-label="上一個與下一個專案" className="grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-line pt-8">
+          <nav aria-label="上一個與下一個專案" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <PagerCard project={prev} direction="prev" />
             <PagerCard project={next} direction="next" />
           </nav>

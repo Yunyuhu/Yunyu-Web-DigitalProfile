@@ -18,9 +18,9 @@ const Chips = ({ items, tone = "gray" }) => (
   </ul>
 );
 
-// 大數字，排成一條以細線分隔的數字帶（不用卡片），每個數字可以附自己的資料來源
+// 大數字，排成一條以細豎線分隔的數字帶（不用卡片、上下不加橫線），每個數字可以附自己的資料來源
 const Stats = ({ items }) => (
-  <dl className={`grid gap-y-5 border-y border-line py-5 ${columns(items.length)} sm:divide-x sm:divide-line`}>
+  <dl className={`grid gap-y-5 ${columns(items.length)} sm:divide-x sm:divide-line`}>
     {items.map((stat) => (
       <div key={stat.label} className="sm:px-5 sm:first:pl-0">
         <dt className="text-2xl font-semibold tabular-nums text-ink sm:text-3xl">{stat.value}</dt>
@@ -31,11 +31,11 @@ const Stats = ({ items }) => (
   </dl>
 );
 
-// 成果清單：獎項、發表等，一列一項
+// 成果清單：獎項、發表等，一列一項；列與列靠間距分開，不畫橫線
 const List = ({ items }) => (
-  <ul className="divide-y divide-line border-y border-line">
+  <ul className="space-y-3">
     {items.map((item) => (
-      <li key={item.label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+      <li key={item.label} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-4">
         <span className="font-semibold text-mark">{item.value}</span>
         <span className="text-sm leading-relaxed text-ink-2">{item.label}</span>
       </li>
@@ -43,11 +43,11 @@ const List = ({ items }) => (
   </ul>
 );
 
-// 範圍：場域、對象、範圍等，左標籤、右內容，以細線分隔
+// 範圍：場域、對象、範圍等，左標籤、右內容；列與列靠間距分開，不畫橫線
 const Scope = ({ items }) => (
-  <dl className="divide-y divide-line border-y border-line">
+  <dl className="space-y-4">
     {items.map((item) => (
-      <div key={item.label} className="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-4">
+      <div key={item.label} className="grid gap-1 sm:grid-cols-[7rem_1fr] sm:gap-4">
         <dt className="pt-0.5 text-xs font-medium text-mark">{item.label}</dt>
         <dd>
           <p className="font-semibold leading-snug text-ink">{item.value}</p>
@@ -60,7 +60,7 @@ const Scope = ({ items }) => (
 
 // 調研方法：依序排成一條數字帶，每個方法的規模用大數字；沒有確切數字的方法只寫名稱
 const Methods = ({ items }) => (
-  <ol className={`grid gap-y-5 border-y border-line py-5 ${columns(items.length)} sm:divide-x sm:divide-line`}>
+  <ol className={`grid gap-y-5 ${columns(items.length)} sm:divide-x sm:divide-line`}>
     {items.map((item) => (
       <li key={item.label} className="sm:px-5 sm:first:pl-0">
         {item.value && (
@@ -76,11 +76,11 @@ const Methods = ({ items }) => (
   </ol>
 );
 
-// 流程：每一步寫做了什麼、用了什麼
+// 流程：每一步寫做了什麼、用了什麼；步驟編號就是結構，步驟之間不畫橫線
 const Flow = ({ steps }) => (
-  <ol className="divide-y divide-line border-y border-line">
+  <ol className="space-y-5">
     {steps.map((step, i) => (
-      <li key={step.title} className="grid gap-2 py-4 sm:grid-cols-[11rem_1fr] sm:gap-4">
+      <li key={step.title} className="grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-4">
         <div className="flex items-start gap-2.5">
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-semibold tabular-nums text-white dark:bg-teal-300 dark:text-teal-950">
             {i + 1}
@@ -203,7 +203,7 @@ const Scale = ({ items, caption }) => (
 );
 
 const Table = ({ head, rows, caption }) => (
-  <div className="overflow-x-auto border-y border-line">
+  <div className="overflow-x-auto">
     <table className="w-full text-left text-sm">
       <thead className="border-b border-line">
         <tr className="text-xs text-ink-3">
@@ -226,15 +226,16 @@ const Table = ({ head, rows, caption }) => (
         ))}
       </tbody>
     </table>
-    {caption && <p className="border-t border-line py-3 text-xs leading-relaxed text-ink-2">{caption}</p>}
+    {caption && <p className="pt-3 text-xs leading-relaxed text-ink-2">{caption}</p>}
   </div>
 );
 
+// 並排的說明：欄與欄之間用細豎線分隔，和數字統計同一種排法；重點那一欄的標題用青綠色。手機上改成上下排、用細橫線分開
 const Cards = ({ items }) => (
-  <div className={`grid gap-5 ${items.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+  <div className={`grid divide-y divide-line ${items.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"} sm:divide-x sm:divide-y-0`}>
     {items.map((item) => (
-      <div key={item.title} className={`border-t-2 pt-3 ${item.accent ? "border-teal-600 dark:border-teal-300" : "border-line"}`}>
-        <p className="font-semibold text-ink">{item.title}</p>
+      <div key={item.title} className="py-3 first:pt-0 last:pb-0 sm:px-5 sm:py-0 sm:first:pl-0 sm:last:pr-0">
+        <p className={`font-semibold ${item.accent ? "text-mark" : "text-ink"}`}>{item.title}</p>
         <p className="mt-1 text-sm leading-snug text-ink-2">{item.detail}</p>
       </div>
     ))}
