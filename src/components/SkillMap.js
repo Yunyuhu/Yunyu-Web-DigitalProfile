@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { handwriting } from "@/lib/fonts";
 import { DOTS } from "@/lib/notebook";
-import { projectCovers } from "@/data/projectCovers";
 
 const EASE = [0.22, 1, 0.36, 1];
+
+// 預告問句可以切換的技術：橫跨五個方向各挑代表，第一個是預設
+const QUESTION_SKILLS = ["Python", "React", "Unity", "生成式 AI API", "統計檢定", "Figma"];
 
 // 依證據類型顯示：站內專案、外部連結，或沒有連結的經歷；站內專案也開新分頁，讀完回來技能樹還停在原處
 const LINK = "inline-flex items-center gap-0.5 text-mark underline decoration-teal-300 decoration-2 underline-offset-4 transition-colors hover:text-teal-900 dark:decoration-teal-300/40 dark:hover:text-teal-200";
@@ -34,7 +35,7 @@ const Evidence = ({ item }) => {
 };
 
 // 技能樹：每個方向是主幹上的一站，接上它用到的技術。白天是點格紙上的筆記（手寫字、螢光筆標出工程類技術），
-// 夜間是安靜的黑底版。平常收合成一個問題加幾張作品小封面，按「看全部」才往下展開，可再收合；每次展開送一筆 GA4 事件。
+// 夜間是安靜的黑底版。平常收合成一個可以換技術的問句，按「看全部」才往下展開，可再收合；每次展開送一筆 GA4 事件。
 // 點選方向展開說明與相關專案；滑過（手機上是點）技術時，沒用到它的方向會變淡
 export default function SkillMap({ areas, groups }) {
   const [open, setOpen] = useState(false);
@@ -44,17 +45,12 @@ export default function SkillMap({ areas, groups }) {
   const engineering = new Set(groups.filter((group) => group.emphasis).flatMap((group) => group.items));
   const skillCount = new Set(groups.flatMap((group) => group.items)).size;
 
-  // 預告用的作品：用到 Python 的方向裡、有站內專案頁且有封面的作品
-  const pythonWorks = [];
-  areas
-    .filter((area) => area.skills.includes("Python"))
+  // 預告的問句：選一項技術，回答它用在哪些方向、哪些作品（同一份資料，換個從技術出發的問法）
+  const [askSkill, setAskSkill] = useState(QUESTION_SKILLS[0]);
+  const askAreas = areas.filter((area) => area.skills.includes(askSkill));
+  const askEvidence = askAreas
     .flatMap((area) => area.evidence)
-    .forEach((item) => {
-      const slug = item.href?.startsWith("/projects/") ? item.href.slice("/projects/".length) : null;
-      if (slug && projectCovers[slug] && !pythonWorks.some((work) => work.href === item.href)) {
-        pythonWorks.push({ href: item.href, label: item.label, cover: projectCovers[slug] });
-      }
-    });
+    .filter((item, i, list) => list.findIndex((other) => other.label === item.label) === i);
 
   const toggle = () => {
     if (!open) window.gtag?.("event", "skill_tree_open");
@@ -78,27 +74,48 @@ export default function SkillMap({ areas, groups }) {
           </button>
         </div>
       ) : (
-        // 收合時的預告是一個問題：用到 Python 的作品排成一排小封面（點了直接看專案），想看全部方向再展開。
-        // 不把方向和技術先列出來，展開才有新東西可看
+        // 收合時的預告是一個問句：「想知道我用 ___ 做了哪些事？」，換一項技術就換一個答案（方向與作品，都是文字）。
+        // 不放圖片、不先列出全部，想看完整的方向與技術再展開
         <div>
-          <p className={`${handwriting.className} text-lg text-ink dark:font-sans dark:text-base dark:font-medium`}>想知道我用 Python 做了哪些事？</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            {pythonWorks.map((work, i) => (
-              <Link
-                key={work.href}
-                href={work.href}
-                target="_blank"
-                rel="noopener"
-                data-track-source="skill_tree"
-                className={`group block w-28 ${i % 2 ? "rotate-1" : "-rotate-1"} transition-transform hover:rotate-0`}
+          <p className={`${handwriting.className} text-lg text-ink dark:font-sans dark:text-base dark:font-medium`}>
+            想知道我用
+            <span className="mx-1 bg-[linear-gradient(transparent_55%,var(--highlight)_55%)] px-0.5">{askSkill}</span>
+            做了哪些事？
+          </p>
+          <div role="group" aria-label="換一項技術問問看" className="mt-3 flex flex-wrap gap-1.5">
+            {QUESTION_SKILLS.map((skill) => (
+              <button
+                key={skill}
+                type="button"
+                onClick={() => setAskSkill(skill)}
+                aria-pressed={skill === askSkill}
+                className={`rounded px-2.5 py-1 text-[13px] transition-colors ${
+                  skill === askSkill
+                    ? "bg-teal-100/80 text-teal-900 dark:bg-teal-400/15 dark:text-teal-100"
+                    : "bg-sheet text-ink-2 ring-1 ring-line hover:text-ink dark:bg-transparent dark:ring-white/15"
+                }`}
               >
-                <span className="relative block h-[4.5rem] overflow-hidden rounded-md bg-sheet-2 ring-1 ring-line shadow-[0_6px_14px_-8px_rgba(19,78,74,0.35)]">
-                  <Image src={work.cover} alt="" fill sizes="112px" className="object-cover" />
-                </span>
-                <span className="mt-1.5 block truncate text-xs text-ink-2 group-hover:text-mark">{work.label}</span>
-              </Link>
+                {skill}
+              </button>
             ))}
           </div>
+          <p aria-live="polite" className="mt-4 text-sm leading-relaxed text-ink-2">
+            用在
+            {askAreas.map((area, i) => (
+              <span key={area.id}>
+                {i > 0 && "、"}
+                <span className="font-medium text-ink">「{area.title}」</span>
+              </span>
+            ))}
+            ，例如
+            {askEvidence.map((item, i) => (
+              <span key={item.label}>
+                {i > 0 ? "、" : " "}
+                <Evidence item={item} />
+              </span>
+            ))}
+            。
+          </p>
           <button
             type="button"
             onClick={toggle}
