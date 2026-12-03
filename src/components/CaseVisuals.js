@@ -96,26 +96,51 @@ const Flow = ({ steps }) => (
   </ol>
 );
 
-// 控制權光譜：兩端是既有的主流模式與文獻指出的限制，下方是研究切入的缺口
-const Spectrum = ({ left, right, gap }) => (
+// 控制權的兩端：「人類主導」和「AI 自動執行」各有文獻指出的限制，問題都出在兩邊之間少了一條雙向管道。
+// 中間畫兩支箭頭，就是本研究要補的東西：人向 AI 傳達意圖、AI 向人說明接下來要做什麼；
+// 箭頭往下接到本研究。手機上兩端左右並排，箭頭移到兩端下方、橫跨整行
+const Pole = ({ title, detail, cite, className = "" }) => (
+  <div className={`pb-5 ${className}`}>
+    <p className="font-semibold text-ink">{title}</p>
+    <p className="mt-1 text-sm leading-relaxed text-ink-2">{detail}</p>
+    <p className="mt-1.5 text-[11px] text-ink-3">{cite}</p>
+  </div>
+);
+
+const Arrowhead = ({ flip }) => (
+  <svg viewBox="0 0 8 10" aria-hidden="true" className={`h-2.5 w-2 shrink-0 fill-current ${flip ? "-mr-px rotate-180" : "-ml-px"}`}>
+    <path d="M0 0 L8 5 L0 10 z" />
+  </svg>
+);
+
+const BridgeArrow = ({ label, flip }) => (
   <div>
-    <div className="relative mx-1.5 h-1.5 rounded-full bg-line">
-      <span className="absolute -left-1.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-ink-3 ring-4 ring-sheet" />
-      <span className="absolute -right-1.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full bg-ink-3 ring-4 ring-sheet" />
+    <div className={`flex items-center text-teal-600 dark:text-teal-300 ${flip ? "flex-row-reverse" : ""}`}>
+      <span className="h-0.5 flex-1 rounded-full bg-current" />
+      <Arrowhead flip={flip} />
     </div>
-    <div className="mt-4 grid gap-5 sm:grid-cols-2 sm:gap-10">
-      {[left, right].map((end, i) => (
-        <div key={end.title} className={i === 1 ? "sm:text-right" : ""}>
-          <p className="font-semibold text-ink">{end.title}</p>
-          <p className="mt-1 text-sm leading-relaxed text-ink-2">{end.detail}</p>
-          <p className="mt-1.5 text-[11px] text-ink-3">{end.cite}</p>
+    <p className="mt-1 text-center text-xs text-ink-2">{label}</p>
+  </div>
+);
+
+const Spectrum = ({ left, right, bridge, gap }) => (
+  <div>
+    <div className="grid grid-cols-2 gap-x-5 md:grid-cols-[minmax(0,1fr)_12rem_minmax(0,1fr)] md:gap-x-8">
+      <Pole {...left} className="md:order-1" />
+      <Pole {...right} className="md:order-3" />
+      {/* 雙向箭頭：本研究要補上的管道；下方的線接到本研究 */}
+      <div className="col-span-2 flex flex-col md:order-2 md:col-span-1 md:pt-1">
+        <BridgeArrow label={bridge[0]} />
+        <div className="mt-3">
+          <BridgeArrow label={bridge[1]} flip />
         </div>
-      ))}
+        <span aria-hidden="true" className="mx-auto mt-3 min-h-5 w-0.5 flex-1 bg-teal-600 dark:bg-teal-300" />
+      </div>
     </div>
-    <div className="mt-6 border-l-2 border-teal-500 pl-4 dark:border-teal-300/60">
+    <div className="rounded-xl bg-mark-soft px-5 py-4 sm:px-6">
       <p className="text-xs font-medium text-mark">{gap.label}</p>
-      <p className="mt-1 font-semibold text-ink">{gap.title}</p>
-      <p className="mt-1 text-sm leading-relaxed text-ink-2">{gap.detail}</p>
+      <p className="mt-1 text-lg font-semibold text-ink">{gap.title}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{gap.detail}</p>
     </div>
   </div>
 );
@@ -279,7 +304,7 @@ export default function CaseVisual({ visual: v }) {
     case "flow":
       return <Flow steps={v.steps} />;
     case "spectrum":
-      return <Spectrum left={v.left} right={v.right} gap={v.gap} />;
+      return <Spectrum left={v.left} right={v.right} bridge={v.bridge} gap={v.gap} />;
     case "list":
       return <List items={v.items} />;
     case "relations":
