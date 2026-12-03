@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Highlighted from "@/components/Highlighted";
 import { handwriting } from "@/lib/fonts";
-import { DOTS, TAPE, TAPE_EDGE } from "@/lib/notebook";
+import { TAPE, TAPE_EDGE } from "@/lib/notebook";
 
 const INTERVAL = 6000; // 每張停留的毫秒數；卡片是文字，給足閱讀時間
 const PEEK = 36; // 下一張從右邊露出的寬度（px），要和卡片區右側留的 mr-9 一致
@@ -112,8 +112,8 @@ export default function IntroCards({ items }) {
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
-      // 淡青底加細點格，像子彈筆記的紙，讓白色卡片從頁面上浮出來
-      className={`grid gap-5 rounded-2xl bg-teal-50/70 p-4 ring-1 ring-line sm:p-6 xl:grid-cols-[12.5rem_minmax(0,1fr)] xl:gap-8 xl:p-8 dark:bg-teal-300/[0.04] ${DOTS}`}
+      // 目錄與卡片直接放在頁面上，外面不再包一層底框，避免卡片包卡片
+      className="grid gap-5 xl:grid-cols-[12.5rem_minmax(0,1fr)] xl:gap-8"
     >
       <div className="min-w-0">
         {/* 寬螢幕（1280px 以上）：直排串連目錄。底下一條淡線是整條路，深色線是走過的部分 */}
@@ -269,7 +269,7 @@ export default function IntroCards({ items }) {
             type="button"
             onClick={() => go(-1)}
             aria-label="上一張"
-            className="rounded-full p-1.5 text-ink-3 transition-colors hover:bg-sheet hover:text-ink"
+            className="rounded-full p-2 text-ink-3 transition-colors hover:bg-sheet hover:text-ink"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -277,7 +277,7 @@ export default function IntroCards({ items }) {
             type="button"
             onClick={() => setPaused((value) => !value)}
             aria-label={paused ? "繼續播放" : "暫停輪播"}
-            className="rounded-full p-1.5 text-ink-3 transition-colors hover:bg-sheet hover:text-ink"
+            className="rounded-full p-2 text-ink-3 transition-colors hover:bg-sheet hover:text-ink"
           >
             {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
           </button>
@@ -285,7 +285,7 @@ export default function IntroCards({ items }) {
             type="button"
             onClick={() => go(1)}
             aria-label="下一張"
-            className="rounded-full p-1.5 text-ink-3 transition-colors hover:bg-sheet hover:text-ink"
+            className="rounded-full p-2 text-ink-3 transition-colors hover:bg-sheet hover:text-ink"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
