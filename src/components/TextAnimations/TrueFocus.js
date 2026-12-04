@@ -1,5 +1,9 @@
 "use client";
 
+// 改寫自 React Bits 的 TrueFocus 元件（https://reactbits.dev，作者 David Haz）。
+// 原始授權：MIT + Commons Clause License Condition v1.0，Copyright (c) 2026 David Haz；
+// 可以用在網站、應用程式或產品裡，但不可單獨販售、再授權或轉發元件本身。完整條款見同資料夾的 LICENSE-react-bits.md
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
