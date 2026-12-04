@@ -36,7 +36,7 @@ const Evidence = ({ item }) => {
 
 // 技能樹：每個方向是主幹上的一站，接上它用到的技術。白天是點格紙上的筆記（手寫字、螢光筆標出工程類技術），
 // 夜間是安靜的黑底版。平常收合成一個可以換技術的問句，按「看全部」才往下展開，可再收合；每次展開送一筆 GA4 事件。
-// 點選方向展開說明與相關專案；滑過（手機上是點）技術時，沒用到它的方向會變淡
+// 點選方向展開說明與相關專案；滑過、用鍵盤移到或手機點技術時，沒用到它的方向會變淡
 export default function SkillMap({ areas, groups }) {
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState(areas[0].id);
@@ -193,20 +193,25 @@ export default function SkillMap({ areas, groups }) {
                       </button>
 
                       <div className="flex flex-wrap content-start gap-1.5 pl-[4.25rem] md:pl-0 md:pt-0.5">
+                        {/* 技術標籤是按鈕：滑鼠滑過、鍵盤移到（Tab）或手機點一下，都會讓沒用到它的方向變淡；移開或離開焦點就恢復 */}
                         {area.skills.map((skill) => (
-                          <span
+                          <button
                             key={skill}
+                            type="button"
+                            aria-pressed={hoverSkill === skill}
                             onMouseEnter={() => setHoverSkill(skill)}
                             onMouseLeave={() => setHoverSkill(null)}
-                            onClick={() => setHoverSkill((current) => (current === skill ? null : skill))}
-                            className={`cursor-default select-none rounded px-2 py-0.5 text-[13px] transition-colors ${
+                            onFocus={() => setHoverSkill(skill)}
+                            onBlur={() => setHoverSkill(null)}
+                            onClick={() => setHoverSkill(skill)}
+                            className={`select-none rounded px-2 py-0.5 text-[13px] transition-colors ${
                               engineering.has(skill)
                                 ? "bg-teal-100/80 text-teal-900 dark:bg-teal-400/15 dark:text-teal-100"
                                 : "bg-sheet text-ink-2 ring-1 ring-line dark:bg-transparent dark:ring-white/15"
                             } ${hoverSkill === skill ? "ring-2 ring-teal-600/50 dark:ring-teal-300/50" : ""}`}
                           >
                             {skill}
-                          </span>
+                          </button>
                         ))}
                       </div>
                     </div>
