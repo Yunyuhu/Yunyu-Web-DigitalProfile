@@ -47,6 +47,14 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
 
+        {/* 用鍵盤操作時，第一個 Tab 會出現這個連結，按下去略過側欄、直接到內容 */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-sheet focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-mark focus:ring-2 focus:ring-mark print:hidden"
+        >
+          跳到主要內容
+        </a>
+
         {/* 1024px 以上側欄與內容並排；較窄時側欄在上方，頁面選單收合 */}
         <div className="w-full min-h-screen lg:h-screen lg:overflow-y-auto flex flex-col lg:flex-row gap-4 lg:gap-5 p-3 sm:p-6 lg:p-8 box-border bg-[linear-gradient(to_top,var(--paper-low),var(--paper-high))] print:block print:h-auto print:min-h-0 print:overflow-visible print:p-0 print:bg-none">
 

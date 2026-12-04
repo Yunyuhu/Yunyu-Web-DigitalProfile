@@ -101,7 +101,7 @@ export default function Sidebar() {
         <ThemeOrbit />
         </div>
         <div className="flex flex-col items-center">
-          <h1 className="mt-3 font-semibold">胡芸毓 Yunyu Hu</h1>
+          <p className="mt-3 font-semibold">胡芸毓 Yunyu Hu</p>
           <p className="max-w-[380px] text-center text-xs leading-relaxed text-ink-2 mt-2 short:line-clamp-3">
           從資管出發、以人機互動研究為底，專注 AI 應用開發，也在團隊專案中擔任 PM，把需求一路做成能運作的系統。
           </p>

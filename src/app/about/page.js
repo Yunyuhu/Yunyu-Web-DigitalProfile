@@ -460,9 +460,9 @@ export default function About() {
           </h1>
           <ResumeButton />
         </div>
-        <h3 className="text-sm text-ink-2 mt-2">
+        <p className="text-sm text-ink-2 mt-2">
           從人與科技的互動中尋找靈感，這裡記錄著我一路走來的足跡。
-        </h3>
+        </p>
         <div className="w-full h-px bg-line mt-4" />
       </div>
 

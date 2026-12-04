@@ -77,9 +77,9 @@ export default function Projects() {
     <div className="w-full h-full bg-sheet text-ink flex flex-col justify-start items-center rounded-2xl py-8 sm:py-12 px-4 sm:px-6 overflow-y-auto">
       <div className="flex flex-col w-full">
         <h1 className="text-2xl font-semibold text-ink">專案 / Projects<Fragment id="projects" /></h1>
-        <h3 className="text-sm text-ink-2 mt-2">
+        <p className="text-sm text-ink-2 mt-2">
           人機互動研究、AI 應用與軟硬體互動原型的作品，精選專案排在最前面。點選卡片可查看專案的過程、成果與相關資源。
-        </h3>
+        </p>
         <input
           type="text"
           placeholder="搜尋專案、技術或關鍵字"
