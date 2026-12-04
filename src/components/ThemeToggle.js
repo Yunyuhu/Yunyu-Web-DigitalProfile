@@ -85,11 +85,11 @@ export function ThemeOrbit() {
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 [--r:54px] short:[--r:40px]">
-      {/* 白天是白底青綠圖示，夜間是深底淡青圖示：兩顆同一套配色，只是明暗對調 */}
-      <Body visible={!night} animate={animate} className="bg-white text-teal-700 ring-1 ring-teal-700/20 shadow-[0_1px_3px_rgba(19,78,74,0.18)]">
+      {/* 半透明的空心圓：只留一圈細框，底下的頭貼與頁面透得出來。白天青綠、夜間淡青，同一套做法只是明暗對調 */}
+      <Body visible={!night} animate={animate} className="bg-white/30 text-teal-700 ring-[1.5px] ring-teal-700/45 backdrop-blur-[2px]">
         <Sun className="h-4 w-4" strokeWidth={2} />
       </Body>
-      <Body visible={night} animate={animate} className="bg-[#1d2b2c] text-teal-100 ring-1 ring-teal-200/25">
+      <Body visible={night} animate={animate} className="bg-black/15 text-teal-100 ring-[1.5px] ring-teal-200/45 backdrop-blur-[2px]">
         <Moon className="h-4 w-4" strokeWidth={2} />
       </Body>
       {/* 可以點的範圍固定在左上那顆的位置 */}
