@@ -85,7 +85,8 @@ export function ThemeOrbit() {
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 [--r:54px] short:[--r:40px]">
-      <Body visible={!night} animate={animate} className="bg-amber-100 text-amber-600 ring-1 ring-amber-300/70">
+      {/* 白天是白底青綠圖示，夜間是深底淡青圖示：兩顆同一套配色，只是明暗對調 */}
+      <Body visible={!night} animate={animate} className="bg-white text-teal-700 ring-1 ring-teal-700/20 shadow-[0_1px_3px_rgba(19,78,74,0.18)]">
         <Sun className="h-4 w-4" strokeWidth={2} />
       </Body>
       <Body visible={night} animate={animate} className="bg-[#1d2b2c] text-teal-100 ring-1 ring-teal-200/25">
