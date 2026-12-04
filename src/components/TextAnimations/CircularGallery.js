@@ -572,8 +572,15 @@ export default function CircularGallery({
 
   if (fallback) return <PhotoGrid items={items && items.length ? items : DEFAULT_ITEMS} />
 
+  // 3D 照片牆畫在 canvas 上，螢幕閱讀器讀不到；用一段文字說明有哪幾張照片（說明裡的 emoji 不唸出來）
+  const captions = (items && items.length ? items : DEFAULT_ITEMS)
+    .map((item) => item.text.replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim())
+    .join('、')
+
   return (
     <div
+      role="img"
+      aria-label={`興趣照片，可左右拖曳瀏覽：${captions}`}
       className={`w-full h-full overflow-hidden cursor-grab active:cursor-grabbing transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
       ref={containerRef}
     />

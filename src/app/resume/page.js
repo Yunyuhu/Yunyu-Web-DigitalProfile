@@ -104,7 +104,7 @@ const ResumeSheet = ({ lang, photo, id }) => {
         {photo && (
           <Image
             src={ResumePhoto}
-            alt=""
+            alt={lang === "zh" ? "胡芸毓的照片" : "Photo of Yunyu Hu"}
             priority
             sizes="160px"
             className="h-[18mm] w-[14.4mm] shrink-0 rounded-sm object-cover"
