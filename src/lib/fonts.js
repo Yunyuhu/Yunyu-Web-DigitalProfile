@@ -4,5 +4,5 @@ import { LXGW_WenKai_TC, Newsreader } from "next/font/google";
 // 中文字由 Google Fonts 依 unicode-range 分批載入，只下載用到的字
 export const handwriting = LXGW_WenKai_TC({ weight: "400", subsets: ["latin"], preload: false, display: "swap" });
 
-// 書卷襯線（Newsreader）：首頁「Build with Intent」這類英文大標，像研究筆記的標題
-export const display = Newsreader({ weight: "500", subsets: ["latin"], display: "swap" });
+// 書卷襯線（Newsreader 斜體）：首頁「Build with Intent」這類英文大標，像研究筆記上手寫的標題
+export const display = Newsreader({ weight: "500", style: "italic", subsets: ["latin"], display: "swap" });

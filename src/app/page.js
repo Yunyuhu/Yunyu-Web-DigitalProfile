@@ -38,7 +38,7 @@ export default function Home() {
   return (
     <div className={`flex w-full min-h-[70vh] items-center justify-center rounded-2xl bg-sheet px-6 py-16 lg:h-full ${DOTS}`}>
       <div className="flex flex-col items-center text-center">
-        <h1 className={`${display.className} text-[2.5rem] leading-tight tracking-tight text-ink sm:text-7xl`}>
+        <h1 className={`${display.className} text-[2.5rem] italic leading-tight tracking-tight text-[#5b7874] sm:text-7xl dark:text-[#a3bcb8]`}>
           <TrueFocus sentence="Build with Intent" blurAmount={5} animationDuration={0.8} pauseBetweenAnimations={1.4} />
         </h1>
         <p className={`${handwriting.className} mt-6 text-2xl text-mark`}>把需求，做成能運作的系統</p>
