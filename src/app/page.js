@@ -10,15 +10,17 @@ import ResumeButton from "@/components/ResumeButton";
 import { display, handwriting } from "@/lib/fonts";
 import { DOTS } from "@/lib/notebook";
 import useSiteStats from "@/lib/useSiteStats";
+import HeartRain from "@/components/HeartRain";
 
 // 點愛心後輪流出現的手寫小語
 const NOTES = ["謝謝你看到這裡", "這顆心我收下了", "祝你今天一切順利", "有想聊的，歡迎寄信給我", "再點也可以，我都收著"];
 
-// 首頁是筆記本的扉頁：點格紙上一句對焦動畫、手寫副標，下方是可以點的 3D 愛心。
+// 首頁是筆記本的扉頁：點格紙上一句對焦動畫、手寫副標，下方是可以點的 3D 愛心；點了之後，紙的背景會掉下空心愛心堆在底部。
 // 作品留給專案頁，這裡只放「下載履歷」和「寄信給我」兩個動作
 export default function Home() {
   const [mine, setMine] = useState(0); // 這次瀏覽自己點了幾下
   const [pops, setPops] = useState([]);
+  const [rain, setRain] = useState(0); // 背景掉下來的空心愛心數；第一次點時一次掉下累計的數量，之後每點一下多一顆
   const popId = useRef(0);
   const stats = useSiteStats();
 
@@ -28,6 +30,8 @@ export default function Home() {
   const addHeart = () => {
     window.gtag?.("event", "heart_click");
     setMine((n) => n + 1);
+    const totalNow = (typeof stats?.hearts === "number" ? stats.hearts : 0) + mine + 1;
+    setRain((n) => (n === 0 ? totalNow : n + 1));
     const id = ++popId.current;
     setPops((list) => [...list, id]);
     setTimeout(() => setPops((list) => list.filter((x) => x !== id)), 700);
@@ -36,8 +40,9 @@ export default function Home() {
   const note = mine === 0 ? "按一下，送我一顆心" : NOTES[(mine - 1) % NOTES.length];
 
   return (
-    <div className={`flex w-full min-h-[70vh] items-center justify-center rounded-2xl bg-sheet px-6 py-16 lg:h-full ${DOTS}`}>
-      <div className="flex flex-col items-center text-center">
+    <div className={`relative flex w-full min-h-[70vh] items-center justify-center rounded-2xl bg-sheet px-6 py-16 lg:h-full ${DOTS}`}>
+      {rain > 0 && <HeartRain count={rain} />}
+      <div className="relative z-10 flex flex-col items-center text-center">
         <h1 className={`${display.className} text-[2.5rem] italic leading-tight tracking-tight text-[#5b7874] sm:text-7xl dark:text-[#a3bcb8]`}>
           <TrueFocus sentence="Build with Intent" blurAmount={5} animationDuration={0.8} pauseBetweenAnimations={1.4} />
         </h1>
