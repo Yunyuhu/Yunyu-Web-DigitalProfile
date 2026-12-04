@@ -11,6 +11,7 @@ import SidebarNav from "@/components/SidebarNav";
 import { ThemeOrbit } from "@/components/ThemeToggle";
 import { EASTER_EGG_EVENT } from "@/components/EasterEgg";
 import useSiteStats from "@/lib/useSiteStats";
+import { openConsentSettings } from "@/lib/consent";
 import { handwriting } from "@/lib/fonts";
 
 // 滑過頭像時輪流冒出的小語，前兩句順便提示彩蛋
@@ -134,6 +135,16 @@ export default function Sidebar() {
         {stats?.visitors > 0 && (
           <p className="mt-2 text-center text-[11px] text-ink-3 tabular-nums">累計 {stats.visitors.toLocaleString("zh-TW")} 位訪客</p>
         )}
+        {/* 隨時可以改變統計的同意：重新打開同意視窗 */}
+        <div className="mt-1 flex justify-center">
+          <button
+            type="button"
+            onClick={openConsentSettings}
+            className="rounded px-2 py-1 text-[11px] text-ink-3 underline-offset-2 transition-colors hover:text-mark hover:underline"
+          >
+            Cookie 設定
+          </button>
+        </div>
       </div>
 
       {/* 頁面切換：窄螢幕以高度展開／收合，桌機一律展開 */}
