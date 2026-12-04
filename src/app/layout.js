@@ -41,7 +41,7 @@ export default function RootLayout({ children }) {
     <html lang="zh-Hant" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link rel="icon" href="/favicon.ico" />
+        {/* 分頁圖示：app/icon.svg（新瀏覽器）與 app/favicon.ico（舊瀏覽器），由 Next.js 自動加上 */}
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
