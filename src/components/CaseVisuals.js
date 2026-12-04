@@ -82,7 +82,7 @@ const Flow = ({ steps }) => (
     {steps.map((step, i) => (
       <li key={step.title} className="grid gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-4">
         <div className="flex items-start gap-2.5">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-semibold tabular-nums text-white dark:bg-teal-300 dark:text-teal-950">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-700 text-xs font-semibold tabular-nums text-white dark:bg-teal-300 dark:text-teal-950">
             {i + 1}
           </span>
           <p className="pt-0.5 font-semibold leading-snug text-ink">{step.title}</p>
@@ -178,7 +178,7 @@ const Relations = ({ items }) => (
         <p className="mt-2 flex flex-wrap items-center gap-2 font-semibold text-ink">
           {item.title}
           {item.tag && (
-            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${item.accent ? "bg-teal-600 text-white dark:bg-teal-300 dark:text-teal-950" : "bg-sheet-2 text-ink-2"}`}>
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${item.accent ? "bg-teal-700 text-white dark:bg-teal-300 dark:text-teal-950" : "bg-sheet-2 text-ink-2"}`}>
               {item.tag}
             </span>
           )}
@@ -217,7 +217,7 @@ const Scale = ({ items, caption }) => (
   <div>
     <div className="grid gap-[2px] overflow-hidden rounded-xl text-center" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
       {items.map((item) => (
-        <div key={item.label} className={`px-2 py-4 ${item.accent ? "bg-teal-600 text-white dark:bg-teal-300 dark:text-teal-950" : "bg-sheet-2 text-ink"}`}>
+        <div key={item.label} className={`px-2 py-4 ${item.accent ? "bg-teal-700 text-white dark:bg-teal-300 dark:text-teal-950" : "bg-sheet-2 text-ink"}`}>
           <p className="text-sm font-semibold">{item.label}</p>
           <p className={`mt-1 text-xs leading-snug ${item.accent ? "text-teal-50 dark:text-teal-900" : "text-ink-2"}`}>{item.rule}</p>
         </div>

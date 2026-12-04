@@ -177,7 +177,7 @@ const Introduction = () => {
               aria-pressed={view === option.value}
               onClick={() => setView(option.value)}
               className={`rounded-full px-3 py-1.5 font-medium transition-colors ${
-                view === option.value ? "bg-teal-600 text-white dark:bg-teal-300 dark:text-teal-950" : "text-ink-2 hover:text-mark"
+                view === option.value ? "bg-teal-700 text-white dark:bg-teal-300 dark:text-teal-950" : "text-ink-2 hover:text-mark"
               }`}
             >
               {option.label}

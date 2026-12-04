@@ -194,7 +194,7 @@ export default function IntroCards({ items }) {
                         state === "done"
                           ? "bg-teal-100 text-teal-800 dark:bg-teal-300/15 dark:text-teal-200"
                           : state === "current"
-                            ? "bg-teal-600 text-white ring-4 ring-teal-600/15 dark:bg-teal-300 dark:text-teal-950 dark:ring-teal-300/15"
+                            ? "bg-teal-700 text-white ring-4 ring-teal-700/15 dark:bg-teal-300 dark:text-teal-950 dark:ring-teal-300/15"
                             : "bg-sheet text-ink-3 ring-1 ring-line"
                       }`}
                     >
