@@ -11,7 +11,6 @@ import SidebarNav from "@/components/SidebarNav";
 import { ThemeOrbit } from "@/components/ThemeToggle";
 import { EASTER_EGG_EVENT } from "@/components/EasterEgg";
 import useSiteStats from "@/lib/useSiteStats";
-import { openConsentSettings } from "@/lib/consent";
 import { handwriting } from "@/lib/fonts";
 
 // 滑過頭像時輪流冒出的小語，前兩句順便提示彩蛋
@@ -135,16 +134,6 @@ export default function Sidebar() {
         {stats?.visitors > 0 && (
           <p className="mt-2 text-center text-[11px] text-ink-3 tabular-nums">累計 {stats.visitors.toLocaleString("zh-TW")} 位訪客</p>
         )}
-        {/* 隨時可以改變統計的同意：重新打開同意視窗 */}
-        <div className="mt-1 flex justify-center">
-          <button
-            type="button"
-            onClick={openConsentSettings}
-            className="rounded px-2 py-1 text-[11px] text-ink-3 underline-offset-2 transition-colors hover:text-mark hover:underline"
-          >
-            Cookie 設定
-          </button>
-        </div>
       </div>
 
       {/* 頁面切換：窄螢幕以高度展開／收合，桌機一律展開 */}
@@ -158,6 +147,14 @@ export default function Sidebar() {
           </div>
         </div>
       </div>
+
+      {/* 頁尾小字：桌機貼在側欄最底；手機收在選單裡，展開選單才看得到。Cookie 設定在隱私權政策頁 */}
+      <p className={`mt-4 text-center text-[11px] text-ink-3 lg:mt-auto lg:block lg:pt-6 ${menuOpen ? "" : "hidden"}`}>
+        © 2026 胡芸毓・
+        <Link href="/privacy" className="rounded underline-offset-2 transition-colors hover:text-mark hover:underline">
+          隱私權政策
+        </Link>
+      </p>
 
     </div>
   );

@@ -1,6 +1,6 @@
 // 統計同意：預設照常用 Google Analytics 統計，訪客按「不同意」就停止，並刪掉統計用的 cookie。
 // 選擇記在這台瀏覽器的 localStorage（cookie-consent = granted 或 denied，沒選過是空的）。選擇改變時送出 cookie-consent 事件，
-// Analytics 的初始化腳本沒看到 denied 就載入 GA；側欄的「Cookie 設定」送出 cookie-consent-open，重新打開視窗
+// Analytics 的初始化腳本沒看到 denied 就載入 GA；隱私權政策頁的「打開 Cookie 設定」送出 cookie-consent-open，重新打開視窗
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-5LFP4FWF5J";
 export const CONSENT_KEY = "cookie-consent";
 export const CONSENT_EVENT = "cookie-consent";
