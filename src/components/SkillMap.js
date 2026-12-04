@@ -116,15 +116,23 @@ export default function SkillMap({ areas, groups }) {
             ))}
             。
           </p>
+          {/* 展開鈕做成一整條：白底細框加右邊的圓形箭頭，一看就知道可以往下展開 */}
           <button
             type="button"
             onClick={toggle}
             aria-expanded={open}
             aria-controls="skill-tree-body"
-            className="group mt-5 inline-flex items-center gap-1 rounded-md py-1 text-sm font-medium text-mark transition-colors hover:text-teal-900 dark:hover:text-teal-200"
+            className="group mt-5 flex w-full items-center justify-between gap-3 rounded-xl bg-sheet px-4 py-3 text-left ring-1 ring-line transition-shadow hover:ring-teal-600/40 dark:bg-white/[0.04] dark:ring-white/10 dark:hover:ring-teal-300/40"
           >
-            看全部 {areas.length} 個方向・{skillCount} 項技術
-            <ChevronDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            <span>
+              <span className="block text-sm font-medium text-ink">展開完整技能樹</span>
+              <span className="mt-0.5 block text-xs text-ink-3">
+                {areas.length} 個方向・{skillCount} 項技術，點方向看說明與相關專案
+              </span>
+            </span>
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-teal-700 text-white transition-transform group-hover:translate-y-0.5 dark:bg-teal-300 dark:text-teal-950">
+              <ChevronDown className="h-4 w-4" aria-hidden="true" />
+            </span>
           </button>
         </div>
       )}
