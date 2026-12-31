@@ -150,7 +150,7 @@ export default function Sidebar() {
 
       {/* 頁尾小字：桌機貼在側欄最底；手機收在選單裡，展開選單才看得到。Cookie 設定在隱私權政策頁 */}
       <p className={`mt-4 text-center text-[11px] text-ink-3 lg:mt-auto lg:block lg:pt-6 ${menuOpen ? "" : "hidden"}`}>
-        © 2026 胡芸毓・
+        © 2027 胡芸毓・
         <Link href="/privacy" className="rounded underline-offset-2 transition-colors hover:text-mark hover:underline">
           隱私權政策
         </Link>
