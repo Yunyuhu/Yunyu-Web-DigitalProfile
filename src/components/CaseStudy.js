@@ -11,6 +11,10 @@ const CHAPTERS = [
   { key: "scope", label: "範圍與對象", hint: "場域、人群與範圍" },
   { key: "insight", label: "調研與洞察", hint: "結果、痛點與洞察" },
   { key: "solution", label: "解決方法", hint: "技術與流程" },
+  // 系統類專案可以把解決方法拆成下面三章
+  { key: "architecture", label: "系統架構", hint: "一次提問的流程" },
+  { key: "tools", label: "Tool Calling", hint: "選工具與參數" },
+  { key: "reliability", label: "可靠性設計", hint: "五道檢查" },
   { key: "outcome", label: "成果", hint: "獎項與後續" },
 ];
 

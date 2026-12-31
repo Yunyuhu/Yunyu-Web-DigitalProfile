@@ -1,6 +1,8 @@
 import Image from "next/image";
 import CaseBars from "@/components/CaseBars";
 import CaseMapping from "@/components/CaseMapping";
+import CaseToolPicker from "@/components/CaseToolPicker";
+import CaseWalkthrough from "@/components/CaseWalkthrough";
 
 // 案例研究各章節的視覺，依 visual.type 選一種。欄位說明見 data/projects.js
 const columns = (count) => (count >= 4 ? "grid-cols-2 sm:grid-cols-4" : count === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2");
@@ -303,6 +305,10 @@ export default function CaseVisual({ visual: v }) {
       return <Methods items={v.items} />;
     case "flow":
       return <Flow steps={v.steps} />;
+    case "walkthrough":
+      return <CaseWalkthrough steps={v.steps} sequence={v.sequence} initial={v.initial} label={v.label} />;
+    case "tools":
+      return <CaseToolPicker asks={v.asks} tools={v.tools} />;
     case "spectrum":
       return <Spectrum left={v.left} right={v.right} bridge={v.bridge} gap={v.gap} />;
     case "list":
