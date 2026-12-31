@@ -56,7 +56,7 @@ const COVER_LINKS = [
     { page: 9, name: THESIS.name },
     { page: 11, name: NHI.name },
     { page: 13, name: FLEXI.name },
-  ].map(({ page, name }, i) => ({ href: `#page-${page}`, label: `跳到第 ${page} 頁：${name}`, left: 37.8, top: 8.6 + i * 16.53, width: 56.6, height: 16.4 })),
+  ].map(({ page, name }, i) => ({ href: `#page-${page}`, label: `跳到第 ${page} 頁：${name}`, left: 36.4, top: 6.4 + i * 17.08, width: 58.8, height: 17 })),
   { href: "/", label: "數位履歷首頁", left: 5.6, top: 80.7, width: 19.5, height: 3.7 },
   { href: "https://github.com/Yunyuhu", label: "GitHub", left: 5.6, top: 84.5, width: 19.5, height: 3.7 },
   { href: "mailto:unayunyuhu@gmail.com", label: "寄信給胡芸毓", left: 5.6, top: 88.3, width: 19.5, height: 3.7 },
