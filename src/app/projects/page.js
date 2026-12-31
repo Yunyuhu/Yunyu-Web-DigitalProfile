@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight, FileDown } from "lucide-react";
 import { projects } from "@/data/projects";
 import { Fragment } from "@/components/Fragments";
 import { trackProjectImpressions } from "@/lib/tracking";
@@ -82,8 +82,8 @@ export default function Projects() {
             href="/portfolio"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-teal-700 px-4 py-1.5 text-sm font-medium text-teal-800 transition-colors hover:bg-teal-700 hover:text-white dark:border-teal-300/60 dark:text-teal-200 dark:hover:bg-teal-300 dark:hover:text-teal-950"
           >
-            <BookOpen className="h-4 w-4" />
-            看作品集
+            <FileDown className="h-4 w-4" />
+            下載精選作品集
           </Link>
         </div>
         <p className="text-sm text-ink-2 mt-3">
