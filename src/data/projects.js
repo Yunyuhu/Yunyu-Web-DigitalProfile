@@ -515,7 +515,7 @@ const allProjects = [
                 title: "選工具",
                 by: "主 Agent，第 2 次呼叫模型",
                 text: "模型選出工具、填好參數。它只提出要求，不會自己執行。",
-                screen: { kind: "code", code: 'query_income\n{\n  "department": "業務部",\n  "period": "2026-Q3"\n}' }
+                screen: { kind: "code", code: 'query_income\n{ "scope": "業務部",\n  "periods": [\n    "2026-07", "2026-08", "2026-09"\n  ] }' }
               },
               {
                 title: "查詢",
@@ -541,25 +541,22 @@ const allProjects = [
       },
       tools: {
         headline: "模型依語意選工具，不靠關鍵字",
-        body: "每個工具先寫好名稱、用途和參數，模型讀懂問題後挑一個。模型也可能選錯，所以用途要寫清楚，執行前再由 Python 檢查參數。",
+        body: "第一版照問題做了六個工具，換個問法就可能答不出來，所以改成依資料種類分成三個，部門、期間和分組方式由模型填進參數。模型也可能選錯，所以用途要寫清楚，執行前再由 Python 檢查參數。",
         visuals: [
           {
             type: "tools",
             asks: [
-              { text: "今年花費有超過原本規劃嗎？", tool: 2, input: '{ "department": "業務部",\n  "period": "2026" }' },
-              { text: "我們今年的獲利表現如何？", tool: 0, input: '{ "department": "業務部",\n  "period": "2026" }' },
-              { text: "哪些客戶還欠我們錢？", tool: 4, input: '{ "department": "業務部" }' },
-              { text: "哪一項費用占最多？", tool: 1, input: '{ "department": "業務部",\n  "type": "費用" }' },
-              { text: "這個客戶有哪些發票還沒付？", tool: 5, input: '{ "customer": "客戶 A",\n  "status": "未付" }' },
-              { text: "哪些客戶最常退貨？", tool: 3, input: '{ "department": "業務部",\n  "top": 3 }' }
+              { text: "上個月花費有超過原本規劃嗎？", tool: 0, input: '{ "scope": "業務部",\n  "periods": ["2026-09"],\n  "budget": true }' },
+              { text: "哪一項費用占最多？", tool: 0, input: '{ "scope": "業務部",\n  "periods": ["2026-09"],\n  "group_by": "科目" }' },
+              { text: "哪些客戶最常退貨？", tool: 0, input: '{ "scope": "業務部",\n  "periods": ["2026-09"],\n  "group_by": "客戶" }' },
+              { text: "哪些客戶還欠我們錢？", tool: 1, input: '{ "scope": "業務部",\n  "group_by": "客戶" }' },
+              { text: "欠款各拖了多久？", tool: 1, input: '{ "scope": "業務部",\n  "group_by": "逾期天數" }' },
+              { text: "這個客戶有哪些發票還沒付？", tool: 2, input: '{ "scope": "業務部",\n  "customer": "客戶 A" }' }
             ],
             tools: [
-              { name: "損益", id: "query_income", detail: "營收、成本與毛利率" },
-              { name: "會計科目", id: "query_account", detail: "各科目的金額與占比" },
-              { name: "預算差異", id: "query_budget", detail: "預算和實際支出的差距" },
-              { name: "退貨", id: "query_returns", detail: "各客戶的退貨金額與退貨率" },
-              { name: "應收帳款", id: "query_receivables", detail: "客戶還沒付的金額" },
-              { name: "發票明細", id: "query_invoices", detail: "單筆發票的金額與到期日" }
+              { name: "損益與預算", id: "query_income", detail: "營收、成本、費用與退貨，也能和預算比較" },
+              { name: "應收帳款彙總", id: "query_receivables", detail: "客戶還沒付的金額與逾期天數" },
+              { name: "發票明細", id: "query_invoices", detail: "單筆發票的金額與到期日，限特定角色" }
             ]
           }
         ]
