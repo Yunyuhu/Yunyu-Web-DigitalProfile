@@ -56,8 +56,8 @@ export default function Sidebar() {
     }
   };
 
-  // 履歷頁是獨立的一張紙，不顯示側欄
-  if (pathname.startsWith("/resume")) return null;
+  // 履歷頁和作品集預覽頁要讓內容占滿畫面，不顯示側欄
+  if (pathname.startsWith("/resume") || pathname.startsWith("/portfolio")) return null;
 
   // 桌機：側欄和右側頁面一樣固定在視窗高度內；螢幕較矮時自動縮小（short），仍放不下才在側欄內捲動
   return (

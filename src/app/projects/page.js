@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, FileDown } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { projects } from "@/data/projects";
 import { Fragment } from "@/components/Fragments";
 import { trackProjectImpressions } from "@/lib/tracking";
@@ -78,14 +78,13 @@ export default function Projects() {
       <div className="flex flex-col w-full">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <h1 className="text-2xl font-semibold text-ink">專案 / Projects<Fragment id="projects" /></h1>
-          <a
-            href="/Yunyu_Hu_Portfolio_AI.pdf"
-            download="胡芸毓_作品集_AI應用.pdf"
+          <Link
+            href="/portfolio"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-teal-700 px-4 py-1.5 text-sm font-medium text-teal-800 transition-colors hover:bg-teal-700 hover:text-white dark:border-teal-300/60 dark:text-teal-200 dark:hover:bg-teal-300 dark:hover:text-teal-950"
           >
-            <FileDown className="h-4 w-4" />
-            下載作品集
-          </a>
+            <BookOpen className="h-4 w-4" />
+            看作品集
+          </Link>
         </div>
         <p className="text-sm text-ink-2 mt-3">
           人機互動研究、AI 應用與軟硬體互動原型的作品，精選專案排在最前面。點選卡片可查看專案的過程、成果與相關資源。
