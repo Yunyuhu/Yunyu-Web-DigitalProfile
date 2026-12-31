@@ -174,8 +174,6 @@ const ResumeSheet = ({ lang, photo, id }) => {
               ))}
             </div>
           </Section>
-
-          {lang === "zh" && researchSection}
         </div>
 
         {/* 右欄淡色底，和左欄的主要經歷分開 */}
@@ -203,8 +201,8 @@ const ResumeSheet = ({ lang, photo, id }) => {
             </ul>
           </Section>
 
-          {/* 英文較長，研究發表放右欄；中文放左欄，讓左右欄長度接近 */}
-          {lang === "en" && researchSection}
+          {/* 左欄放經歷與專案，研究發表放右欄，讓左右欄長度接近 */}
+          {researchSection}
 
           <Section title={t.labels.awards}>
             <ShortList items={t.awards} />

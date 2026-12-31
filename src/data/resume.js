@@ -32,7 +32,7 @@ export const resumeContent = {
     experience: [
       {
         type: "teaching",
-        period: "2025.09–2025.12、2026.09–至今",
+        period: "2025.09–2025.12、2026.09–2026.12",
         role: "「人機互動設計」課程助教",
         org: "國立政治大學",
         points: ["兩學期支援 **35 組、139 位**學生的互動設計專題，指導使用者研究、互動原型與易用性測試。"],
@@ -93,7 +93,12 @@ export const resumeContent = {
         year: "2026",
         title: "碩士論文｜探索協調意圖對人機協作的影響",
         detail:
-          "人與 AI 協作時，開放雙向溝通就能協調得更好嗎？以 2×2 組間實驗（60 名參與者）比較人類與 AI 能否表達協調意圖；自建系統蒐集事件層級日誌，整併問卷資料、建構訊號時機與反應等行為指標並進行統計檢定。發現人類能表達意圖時信任較高，但雙向溝通不等於雙向協調，據此提出確認回應、交接狀態提示等設計建議。",
+          "以 2×2 組間實驗（60 名參與者）比較人類與 AI 能否表達協調意圖。自建實驗系統與事件日誌，整併問卷資料並進行統計檢定。發現人類能表達意圖時信任較高，但雙向溝通不等於雙向協調，據此提出確認回應、交接狀態提示等設計建議。",
+      },
+      {
+        year: "2026",
+        title: "財會問答系統｜AI Agent 實作原型",
+        detail: "用自然語言查詢財務資料。模型透過 Tool Calling 選擇查詢工具，權限檢查與計算由 Python 處理，回答的數字會再核對。",
       },
       {
         year: "2024",
@@ -104,7 +109,7 @@ export const resumeContent = {
       {
         year: "2024",
         title: "WallGuard｜牆面危害 AI 辨識系統",
-        detail: "以 U-Net 逐像素分出裂縫、壁癌與鏽蝕的範圍並各自換算面積，再串接生成式 AI API 產出白話風險報告。InnoFest@ICI 2024 受邀展出。",
+        detail: "用 U-Net 分出裂縫、壁癌與鏽蝕並估算各自的面積，再以生成式 AI API 產生處理建議。InnoFest@ICI 2024 受邀展出。",
       },
       {
         year: "2025",
@@ -159,7 +164,7 @@ export const resumeContent = {
     experience: [
       {
         type: "teaching",
-        period: "Sep–Dec 2025, Sep 2026–Present",
+        period: "Sep–Dec 2025, Sep–Dec 2026",
         role: "HCI Design Teaching Assistant",
         org: "National Chengchi University",
         points: ["Supported **35 teams (139 students)** over two semesters in user research, prototyping and usability testing."],
@@ -214,7 +219,12 @@ export const resumeContent = {
         year: "2026",
         title: "Master's Thesis | Coordination Intent in Human–AI Collaboration",
         detail:
-          "Does two-way communication help humans and AI coordinate? A 2×2 study with 60 participants compared whether each side could signal intent; I captured event-level logs with a custom system, merged them with survey data, engineered behavioral features such as signal timing and responses, and ran statistical tests. Signaling raised trust, but two-way communication did not guarantee coordination, leading to design guidelines such as confirmation and handover cues.",
+          "A 2×2 study with 60 participants on whether humans and AI can signal intent. Built the experiment system and event logs, merged survey data and ran statistical tests. Signaling raised trust, but two-way communication did not guarantee coordination, leading to design guidelines such as confirmation and handover cues.",
+      },
+      {
+        year: "2026",
+        title: "Finance Q&A System | AI Agent Prototype",
+        detail: "Answers finance questions through tool calling. Python handles access checks and calculations, and figures are verified before the answer is returned.",
       },
       {
         year: "2024",
@@ -224,7 +234,7 @@ export const resumeContent = {
       {
         year: "2024",
         title: "WallGuard | AI Wall-Hazard Detection",
-        detail: "Per-pixel U-Net segmentation separates cracks, efflorescence and corrosion and estimates each area, plus plain-language risk reports from generative AI. Exhibited at InnoFest@ICI 2024.",
+        detail: "U-Net segmentation separates cracks, efflorescence and corrosion and estimates each area, with advice from generative AI. Exhibited at InnoFest@ICI 2024.",
       },
       {
         year: "2025",
