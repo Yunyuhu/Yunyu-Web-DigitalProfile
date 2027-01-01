@@ -3,10 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ImageDown, Printer } from "lucide-react";
+import { ArrowLeft, FileDown, ImageDown, Printer } from "lucide-react";
 
-// 履歷外框：螢幕上依可用寬度等比縮小 A4 紙張，提供中文／English／中英合併切換、照片開關、「列印／存成 PDF」與「下載 PNG」；
+// 履歷外框：螢幕上依可用寬度等比縮小 A4 紙張，提供中文／English／中英合併切換、照片開關、「下載 PDF」「下載 PNG」與「列印」；
 // 切換會改網址參數（?lang=en、?lang=both、?photo=1），方便直接分享某個版本。列印時外框、按鈕都隱藏，只印紙張本身
+// 「下載 PDF」給的是 public/resume/ 裡預先產生的檔案：瀏覽器自己存的 PDF，中文在 Mac 上會被倒著讀。
+// 履歷內容（src/data/resume.js 或版面）改了，這六份 PDF 也要重新產生
 export default function ResumeFrame({ lang, photo, fileName, children }) {
   const router = useRouter();
   const boxRef = useRef(null);
@@ -90,13 +92,17 @@ export default function ResumeFrame({ lang, photo, fileName, children }) {
           </label>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => window.print()} className={`${button} border-teal-700 bg-teal-700 text-white hover:bg-teal-800`}>
-            <Printer className="h-4 w-4" />
-            下載 PDF／列印
-          </button>
+          <a href={`/resume/${lang}${photo ? "-photo" : ""}.pdf`} download={`${fileName}.pdf`} className={`${button} border-teal-700 bg-teal-700 text-white hover:bg-teal-800`}>
+            <FileDown className="h-4 w-4" />
+            下載 PDF
+          </a>
           <button type="button" onClick={downloadPng} disabled={busy} className={`${button} border-teal-700 text-teal-800 hover:bg-teal-50`}>
             <ImageDown className="h-4 w-4" />
             {busy ? "產生中…" : "下載 PNG"}
+          </button>
+          <button type="button" onClick={() => window.print()} className={`${button} border-teal-700 text-teal-800 hover:bg-teal-50`}>
+            <Printer className="h-4 w-4" />
+            列印
           </button>
         </div>
       </div>
@@ -110,7 +116,7 @@ export default function ResumeFrame({ lang, photo, fileName, children }) {
       </div>
 
       <p className="max-w-[210mm] text-center text-xs text-gray-500 print:hidden">
-        存成 PDF：按「下載 PDF／列印」，目的地選「另存為 PDF」，紙張 A4、邊界選「無」。
+        列印時紙張選 A4、邊界選「無」。
       </p>
     </div>
   );
