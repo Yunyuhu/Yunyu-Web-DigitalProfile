@@ -44,7 +44,7 @@ export const resumeContent = {
         org: "財團法人台灣設計研究院 TDRI",
         points: [
           "串接 AI API 完成**評論情緒分析與文本分類**，產出可直接分析的結構化標註資料。",
-          "比較 AI 工具與研究案例，彙整競品分析並規劃 AI 協作使用情境。",
+          "研究 **AI 工具、RAG 與多 Agent** 在設計領域的應用，彙整競品分析並規劃 AI 協作使用情境。",
         ],
       },
       {
@@ -81,8 +81,8 @@ export const resumeContent = {
         role: "金融科技實習生（全端開發）",
         org: "北祥科技服務股份有限公司",
         points: [
-          "參與**銀行專案**，撰寫資訊架構文件與 UI 設計規格，作為開發協作的依據。",
-          "實作部分前後端功能，並提出系統優化建議。",
+          "參與**銀行專案**，用 **React 開發前端、Java 撰寫 API**，實作銀行客戶端功能的新增、修改與刪除。",
+          "撰寫資訊架構文件與 UI 設計規格，作為開發協作的依據。",
         ],
       },
     ],
@@ -129,7 +129,7 @@ export const resumeContent = {
       { year: "2021", title: "TANET／NCS 研討會", note: "兩篇論文獲接受發表" },
     ],
     skills: [
-      { label: "程式與系統", items: "Python、JavaScript、React、React Native、FastAPI、Unity、Arduino、MySQL、Firebase、AWS、Git" },
+      { label: "程式與系統", items: "Python、JavaScript、Java、React、React Native、FastAPI、Unity、Arduino、MySQL、Firebase、AWS、Git" },
       { label: "資料與 AI", items: "事件日誌設計、資料清理與整併、行為指標建構、統計檢定、Streamlit 儀表板、U-Net 影像分割、生成式 AI API、情緒分析與文本分類" },
       { label: "研究與設計", items: "實驗設計、問卷設計、使用者研究、服務設計、資訊架構、Figma" },
     ],
@@ -174,7 +174,7 @@ export const resumeContent = {
         period: "Jul–Aug 2025",
         role: "Design R&D Intern",
         org: "Taiwan Design Research Institute (TDRI)",
-        points: ["Integrated AI APIs for **review sentiment analysis and text classification**, producing structured labeled data, and benchmarked AI tools to map collaboration scenarios."],
+        points: ["Integrated AI APIs for **review sentiment analysis and text classification**, producing structured labeled data; researched AI tools, RAG and multi-agent systems for design work."],
       },
       {
         type: "industry",
@@ -209,7 +209,7 @@ export const resumeContent = {
         period: "Jan–Aug 2023",
         role: "Fintech Intern (Full-stack)",
         org: "Pershing Technology Services Corporation (PTSC)",
-        points: ["Wrote IA documents and UI specs for a **banking project**, implemented front-end and back-end features and proposed improvements."],
+        points: ["Built **React** front-end features and **Java** back-end APIs for a **banking project**, covering create, update and delete in customer-facing features; wrote IA documents and UI specs."],
       },
     ],
     moreExperience:
@@ -253,7 +253,7 @@ export const resumeContent = {
       { year: "2021", title: "TANET / NCS Conference", note: "Two papers accepted and presented" },
     ],
     skills: [
-      { label: "Programming & Systems", items: "Python, JavaScript, React, React Native, FastAPI, Unity, Arduino, MySQL, Firebase, AWS, Git" },
+      { label: "Programming & Systems", items: "Python, JavaScript, Java, React, React Native, FastAPI, Unity, Arduino, MySQL, Firebase, AWS, Git" },
       { label: "Data & AI", items: "Event logging, data cleaning & merging, behavioral feature engineering, statistical testing, Streamlit dashboards, U-Net image segmentation, generative AI APIs, sentiment & text classification" },
       { label: "Research & Design", items: "Experiment design, survey design, user research, service design, information architecture, Figma" },
     ],

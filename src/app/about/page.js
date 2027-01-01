@@ -205,7 +205,7 @@ export default function About() {
     {
       label: "程式與系統開發",
       emphasis: true,
-      items: ["Python", "JavaScript", "FastAPI", "React", "React Native", "pygame", "Unity", "Arduino", "感測器整合", "MySQL", "Firebase", "AWS", "Git"],
+      items: ["Python", "JavaScript", "Java", "FastAPI", "React", "React Native", "pygame", "Unity", "Arduino", "感測器整合", "MySQL", "Firebase", "AWS", "Git"],
     },
     {
       label: "資料與 AI",
@@ -246,7 +246,7 @@ export default function About() {
       title: "全端開發",
       en: "Full-stack Development",
       summary: "從銀行專案的前後端實作，到本網站的開發與部署",
-      skills: ["JavaScript", "React", "React Native", "MySQL", "Firebase", "AWS", "Git"],
+      skills: ["JavaScript", "Java", "React", "React Native", "MySQL", "Firebase", "AWS", "Git"],
       evidence: [
         { label: "北祥全端實習" },
         { label: "DeepLink", href: "/projects/deeplink" },
@@ -296,10 +296,10 @@ export default function About() {
       role: "設計研發組 實習生",
       org: "財團法人台灣設計研究院 TDRI",
       points: [
-        "比較 AI 工具與研究案例的技術、目標使用者與需求缺口，彙整為競品分析，並規劃 AI 協作使用情境。",
+        "研究 AI 工具、RAG 與多 Agent 在設計領域的應用，比較技術、目標使用者與需求缺口，彙整為競品分析，並規劃 AI 協作使用情境。",
         "串接 AI API 進行評論情緒辨識與內容分類，把非結構化文字轉為可分析的資料。",
       ],
-      tags: ["競品分析", "情境規劃", "AI API"],
+      tags: ["競品分析", "情境規劃", "AI API", "RAG 與多 Agent 研究"],
     },
     {
       period: "2025.03–2025.07",
@@ -354,10 +354,10 @@ export default function About() {
       role: "金融科技實習生（全端開發）",
       org: "北祥科技服務股份有限公司",
       points: [
-        "參與銀行專案，撰寫資訊架構文件與 UI 設計規格，作為開發協作的依據。",
-        "實作部分前後端功能，並提出系統優化建議。",
+        "參與銀行專案，用 React 開發前端、Java 撰寫 API，實作銀行客戶端功能的新增、修改與刪除。",
+        "撰寫資訊架構文件與 UI 設計規格，作為開發協作的依據。",
       ],
-      tags: ["資訊架構", "UI 規格", "前後端開發"],
+      tags: ["React", "Java", "資訊架構", "UI 規格"],
     },
     {
       period: "2022.02–2022.06",
